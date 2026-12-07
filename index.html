@@ -224,7 +224,9 @@ select:disabled{opacity:.45}
 .g4{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:8px}
 .st{display:flex;align-items:center;gap:6px}.st b{min-width:22px;text-align:center;font-family:system-ui}
 .st button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.15rem;padding:0}
-.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.vt{position:relative;aspect-ratio:1;border-radius:6px;border:1.5px dashed var(--acc);background:none;color:var(--acc);font:600 .82rem/1.2 system-ui;padding:4px;margin:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.vt b{font-size:1.6rem;line-height:1;font-weight:400}
+.vt.on{border:0;background:#000;color:#fff}.vt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}.vt svg{position:relative}.vt small{position:absolute;right:4px;bottom:4px;background:#0009;color:#fff;border-radius:4px;padding:1px 5px;font-size:.72rem}.vt.ko{border:1.5px dashed var(--line);background:none;color:var(--mut)}.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}
 .big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
 .big b{display:block;font:700 1.6rem system-ui;color:var(--acc)}.big span{font:.75rem system-ui;color:var(--mut)}
 .bar{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:.9rem}.bar em{flex:0 0 120px;font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -249,8 +251,8 @@ button.tl{cursor:pointer;text-align:left}
 button.bar{width:100%;background:none;border:0;color:var(--ink);padding:4px 0;font:.9rem system-ui;text-align:left}button.bar.on em{font-weight:700;color:var(--acc)}
 .toast{position:fixed;left:50%;bottom:calc(100px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));transform:translateX(-50%);background:var(--ink);color:var(--bg);font:.9rem system-ui;padding:10px 14px;border-radius:8px;z-index:1300;max-width:90%}
 html.in-on,html.in-on body{overflow:hidden}
+#apk{position:fixed;inset:0;z-index:2000;background:var(--bg);color:var(--ink);overflow:auto;padding:calc(28px + var(--safe-area-inset-top,env(safe-area-inset-top,0px))) 22px calc(16px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));display:flex;flex-direction:column;font-family:system-ui}#apk img{width:72px;height:72px;border-radius:16px;margin:10px 0 18px}#apk h1{font:800 1.55rem/1.2 system-ui;margin:0 0 6px;color:var(--acc)}#apk>p{margin:0 0 26px;font:500 1rem/1.4 system-ui;opacity:.8}.apk-st{display:flex;gap:14px;align-items:flex-start;margin:0 0 22px}.apk-st>b{flex:0 0 30px;height:30px;border:1.5px solid var(--acc);border-radius:50%;display:grid;place-items:center;font:700 .95rem system-ui;color:var(--acc)}.apk-st>div{flex:1}.apk-st p{margin:4px 0 10px;font:600 1.02rem/1.35 system-ui}.apk-st button{width:100%;margin:0}#apk-web{margin-top:auto;align-self:center;border:0;background:none;color:var(--ink);opacity:.65;font:500 .9rem system-ui;text-decoration:underline;padding:12px}
 #inst{position:fixed;inset:0;z-index:1000;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#2f4620;color:#f4f1e6;font-family:system-ui,-apple-system,sans-serif;padding:max(18px,var(--safe-area-inset-top,env(safe-area-inset-top))) 16px calc(24px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)))}
-#inst.in-and.in-p{padding-top:calc(76px + var(--safe-area-inset-top,env(safe-area-inset-top)))}
 .in-w0{max-width:460px;margin:0 auto}
 .in-hd{display:flex;align-items:center;gap:14px;margin:4px 0 12px}.in-hd img{width:58px;height:58px;border-radius:8px}
 .in-hd h1{margin:0;font:800 1.5rem/1.15 system-ui}.in-hd p{margin:2px 0 0;font:.92rem system-ui;color:#cfd8c0}
@@ -263,11 +265,8 @@ html.in-on,html.in-on body{overflow:hidden}
 .in-t{display:flex;gap:10px;align-items:center}.in-t>span{flex:0 0 30px;height:30px;border-radius:50%;background:#3f5a2b;color:#fff;font:800 .95rem/30px system-ui;text-align:center}
 .in-t p{margin:0;font:.98rem/1.35 system-ui}
 .in-st img{display:block;width:100%;max-width:380px;margin:10px auto 0;border-radius:8px;border:1px solid #d9d6c5}
-.in-hp{background:#ffffff14;border-radius:8px;padding:10px 12px;margin:4px 0 8px;font:.85rem/1.45 system-ui;color:#e3e8d8}.in-hp summary{font-weight:700;color:#f5b83d;cursor:pointer}.in-hp ol{margin:8px 0 0 18px;padding:0}.in-hp li{margin-bottom:6px}
-.in-ar{position:fixed;z-index:1001;left:0;right:0;display:flex;align-items:center;gap:10px;padding:0 14px;height:64px;background:#1a2811;color:#f5b83d;font:800 .95rem system-ui;pointer-events:none}
-.in-and .in-ar{top:0;padding-top:var(--safe-area-inset-top,env(safe-area-inset-top));height:calc(64px + var(--safe-area-inset-top,env(safe-area-inset-top)));justify-content:flex-end}.in-and .in-ar svg{animation:inUp 1s ease-in-out infinite;align-self:flex-start;margin-top:4px}
 .in-ic{width:17px;height:18px;vertical-align:-3px}.in-m{color:#6d7461;font-size:.88rem}
-@keyframes inUp{50%{transform:translateY(-6px)}}@keyframes inDn{0%,100%{transform:rotate(180deg)}50%{transform:rotate(180deg) translateY(-8px)}}
+@keyframes inDn{0%,100%{transform:rotate(180deg)}50%{transform:rotate(180deg) translateY(-8px)}}
 #tour{position:fixed;inset:0;z-index:1100;display:flex;flex-direction:column;background:#2f4620;color:#f4f1e6;font-family:system-ui,-apple-system,sans-serif;padding:calc(10px + var(--safe-area-inset-top,env(safe-area-inset-top))) 14px calc(12px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom)));user-select:none;-webkit-user-select:none}
 .to-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}.to-pg{flex:1;display:flex;gap:4px}.to-pg i{flex:1;height:5px;border-radius:3px;background:#ffffff2e;transition:background .4s}.to-pg i.on{background:#f5b83d}
 .to-n{font:700 .8rem system-ui;color:#cfd8c0;min-width:34px;text-align:right}.to-x{border:0;background:#ffffff1f;color:#fff;border-radius:8px;font:700 .85rem system-ui;padding:8px 11px}
@@ -410,6 +409,11 @@ const natOpen=url=>{const L=NP("AppLauncher");if(L)L.openUrl({url}).catch(()=>{t
 const openExt=url=>{if(IS_APP)return natOpen(url);const w=window.open(url,"_blank","noopener");if(!w)location.href=url};
 /* photo prise avec l'appareil : copie dans l'album « ChasseLog » de la galerie */
 async function natAlbum(f){const M=NP("ChasseLogMedia");if(!M)return false;try{const d=new Date(),p=n=>String(n).padStart(2,"0");await M.savePhoto({data:await b64of(f),mime:f.type||"image/jpeg",name:`ChasseLog_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.jpg`});return true}catch(e){return false}}
+/* note Google Play (app Android) : fenêtre officielle de Google. 1re demande à la 1re ouverture après la mise à jour ;
+   ensuite juste après l'enregistrement d'une journée ou d'un tir, après 10 ouvertures et 30 jours, 3 demandes au plus */
+if(IS_APP){S.rv=S.rv||{n:0,c:0};S.rv.n++;save()}
+function rvAsk(first){const R=NP("ChasseLogReview"),v=S.rv;if(!R||!v||v.c>=3||(first?v.c:!v.c||v.n-v.n0<10||Date.now()-v.t<30*864e5))return;v.c++;v.t=Date.now();v.n0=v.n;save();setTimeout(()=>R.ask().catch(()=>{}),1200)}
+if(IS_APP)setTimeout(function rv1(){if(popPend()||!popFree()||firstRunPending())return setTimeout(rv1,3000);rvAsk(1)},4000);
 /* widget calendrier (app Android) : copie des journées vers le widget, reprise des journées ajoutées depuis le widget, ouverture d'un jour touché */
 function widgetSync(){const W=NP("ChasseLogWidget");if(!W)return;const ev=Object.values(S.ev||{}).map(e=>({id:e.id,d:e.date,t:e.title?evT(e):"",tq:e.role=="trq"?1:0,f:e.fiche?1:0,nh:e.nh?1:0,h:e.time?e.time.replace(":","h"):"",g:(e.role!="guest"&&(e.guests||[]).length)?String(e.guests[0]).split(" ")[0]+(e.guests.length>1?" +"+(e.guests.length-1):""):""}));
  W.sync({data:JSON.stringify({reg:S.reg||"be",ev})}).catch(()=>{})}
@@ -715,15 +719,44 @@ const DB={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{const 
  put(k,v){return this.tx("readwrite",s=>s.put(v,k))},get(k){return this.tx("readonly",s=>s.get(k))},del(k){return this.tx("readwrite",s=>s.delete(k))},keys(){return this.tx("readonly",s=>s.getAllKeys())}};
 const PU={},pid=()=>"p"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 async function purl(id){if(PU[id])return PU[id];const b=await DB.get(id);return b?(PU[id]=URL.createObjectURL(b)):""}
-async function hydrate(){await Promise.all([...document.querySelectorAll("img[data-pid]")].filter(i=>!i.dataset.ok).map(async i=>{try{const u=await purl(i.dataset.pid);if(u){i.src=u;i.dataset.ok=1}}catch(e){}}))}
+async function hydrate(){vHyd();await Promise.all([...document.querySelectorAll("img[data-pid]")].filter(i=>!i.dataset.ok).map(async i=>{try{const u=await purl(i.dataset.pid);if(u){i.src=u;i.dataset.ok=1}}catch(e){}}))}
 const compress=(f,max=1600,q=.8)=>new Promise(r=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>r(b||f),"image/jpeg",q)};i.onerror=()=>r(f);i.src=u});
 async function addPhoto(f){const b=await compress(f),id=pid();await DB.put(id,b);return id}
 async function migratePhotos(){let ch=0;const mv=async arr=>{for(let i=0;i<arr.length;i++)if(String(arr[i]).startsWith("data:")){const b=await(await fetch(arr[i])).blob(),id=pid();await DB.put(id,b);arr[i]=id;ch=1}};
  for(const e of evs()){const f=e.fiche;if(!f)continue;await mv(f.photos||[]);await mv(f.tabPhotos||[]);for(const t of f.tirs||[]){await mv(t.ph||[]);if(t.pai){t.pa=t.pai.map(j=>j>=0&&t.ph&&t.ph[j]?t.ph[j]:null);delete t.pai;ch=1}}}if(ch)save();return ch}
-async function gc(){try{const used=new Set();evs().forEach(e=>{const f=e.fiche;if(f)[...(f.photos||[]),...(f.tabPhotos||[]),...(f.tirs||[]).flatMap(t=>t.ph||[])].forEach(x=>used.add(x))});for(const k of await DB.keys())if(!used.has(k)&&!String(k).startsWith("_")){await DB.del(k);if(PU[k]){URL.revokeObjectURL(PU[k]);delete PU[k]}}}catch(e){}}
+async function gc(){try{const used=new Set();evs().forEach(e=>{const f=e.fiche;if(f)[...(f.photos||[]),...(f.tabPhotos||[]),...(f.tirs||[]).flatMap(t=>t.ph||[]),...(f.tirs||[]).map(t=>t.vid&&t.vid.k).filter(Boolean)].forEach(x=>used.add(x))});for(const k of await DB.keys())if(!used.has(k)&&!String(k).startsWith("_")){await DB.del(k);if(PU[k]){URL.revokeObjectURL(PU[k]);delete PU[k]}}}catch(e){}}
 const b2d=b=>new Promise(r=>{const fr=new FileReader;fr.onload=()=>r(fr.result);fr.readAsDataURL(b)});
 async function exportJSON(noPh,withDocs){const c=JSON.parse(JSON.stringify(S));if(c.docs){if(withDocs){for(const k of Object.keys(c.docs)){try{const b=await DB.get(docKey(k));if(b)c.docs[k].data=await b2d(b);else delete c.docs[k]}catch(e){delete c.docs[k]}}}else delete c.docs}if(noPh)return JSON.stringify(c);const inl=async arr=>(await Promise.all((arr||[]).map(async id=>{if(String(id).startsWith("data:"))return id;const b=await DB.get(id);return b?b2d(b):null}))).filter(Boolean);
  for(const e of Object.values(c.ev)){const f=e.fiche;if(!f)continue;f.photos=await inl(f.photos);f.tabPhotos=await inl(f.tabPhotos);for(const t of f.tirs||[])if(t.ph){const ids=t.ph,raw=await Promise.all(ids.map(async id=>{if(String(id).startsWith("data:"))return id;const b=await DB.get(id);return b?b2d(b):null})),keep=[],map={};raw.forEach((d,j)=>{if(d){map[ids[j]]=keep.length;keep.push(d)}});if(t.pa){t.pai=t.pa.map(id=>id!=null&&map[id]!=null?map[id]:-1);delete t.pa}t.ph=keep}}return JSON.stringify(c)}
+/* ---------- vidéo du tir (Shotkam, Hikcam…) : une par tir. App Android : lien vers le fichier de la galerie ; version web : copie dans le téléphone (IndexedDB).
+   Jamais dans la sauvegarde : seule l'empreinte (nom, taille, durée, date) y va, pour la retrouver après un changement de téléphone */
+const VMAX=100*1024*1024,PLAY='<svg aria-hidden="true" width="34" height="34" viewBox="0 0 38 38"><circle cx="19" cy="19" r="18" fill="rgba(0,0,0,.55)" stroke="#fff" stroke-width="1.5"/><path d="M15 12 27 19 15 26Z" fill="#fff"/></svg>';
+const tFind=id=>{for(const e of evs()){const t=e.fiche&&(e.fiche.tirs||[]).find(x=>x.id==id);if(t)return t}return null};
+const vDur=d=>{const s=Math.round(d||0);return s?Math.floor(s/60)+":"+String(s%60).padStart(2,"0"):""};
+const vidTile=t=>t.vid?`<button type="button" class="vt on" data-vid="${t.id}" aria-label="Vidéo du tir"><video muted playsinline preload="metadata" data-vk="${t.id}"></video>${PLAY}${t.vid.d?`<small>${vDur(t.vid.d)}</small>`:""}</button>`:`<button type="button" class="vt" data-vid="${t.id}"><b>+</b>Vidéo du tir</button>`;
+async function vSrc(v){if(!v)return"";if(v.u)return IS_APP&&CAPX.convertFileSrc?CAPX.convertFileSrc(v.u):"";if(!v.k)return"";if(PU[v.k])return PU[v.k];try{const b=await DB.get(v.k);return b?(PU[v.k]=URL.createObjectURL(b)):""}catch(e){return""}}
+async function vHyd(){for(const el of document.querySelectorAll("video[data-vk]:not([data-ok])")){el.dataset.ok=1;const t=tFind(el.dataset.vk),u=t&&await vSrc(t.vid),b=el.parentNode,ko=()=>{b.classList.add("ko");b.innerHTML="Vidéo à retrouver"};if(!u){ko();continue}el.onerror=ko;el.src=u+"#t=0.1"}}
+const vRef=t=>{const b=document.querySelector(`.vt[data-vid="${t.id}"]`);if(b){b.outerHTML=vidTile(t);vHyd()}};
+async function vPick(multi){if(IS_APP){const M=NP("ChasseLogMedia");if(!M)return[];try{const r=await M.pickVideos({multiple:!!multi});return(r.videos||[]).map(x=>({u:x.uri,n:x.name||"",s:x.size||0,lm:x.lm||0,d:x.dur||0}))}catch(e){return[]}}
+ return new Promise(res=>{const i=document.createElement("input");i.type="file";i.accept="video/*";i.multiple=!!multi;i.onchange=()=>res([...i.files].map(f=>({f,n:f.name,s:f.size,lm:f.lastModified||0})));i.click()})}
+async function vKeep(x){if(x.u)return x;if(x.s>VMAX){toast("Vidéo trop lourde (plus de 100 Mo).");return null}
+ try{const q=navigator.storage&&navigator.storage.estimate&&await navigator.storage.estimate();if(q&&q.quota&&q.quota-q.usage<x.s*1.2){toast("Pas assez de place sur le téléphone pour cette vidéo.");return null}}catch(e){}
+ const k="v"+pid().slice(1);try{await DB.put(k,x.f)}catch(e){toast("Vidéo non enregistrée : pas assez de place.");return null}
+ const u=URL.createObjectURL(x.f);x.d=await new Promise(r=>{const v=document.createElement("video");v.preload="metadata";v.onloadedmetadata=()=>r(isFinite(v.duration)?Math.round(v.duration):0);v.onerror=()=>r(0);setTimeout(()=>r(0),5000);v.src=u});URL.revokeObjectURL(u);
+ const{f,...y}=x;y.k=k;return y}
+function vDrop(v){if(!v)return;if(v.u){const M=NP("ChasseLogMedia");if(M&&!evs().some(e=>e.fiche&&(e.fiche.tirs||[]).some(t=>t.vid&&t.vid.u==v.u)))M.releaseVideo({uri:v.u}).catch(()=>{})}
+ if(v.k){DB.del(v.k).catch(()=>{});if(PU[v.k]){URL.revokeObjectURL(PU[v.k]);delete PU[v.k]}}}
+function vSet(t,x,re){const old=t.vid;t.vid=Object.assign({n:x.n,s:x.s,d:x.d||0,lm:x.lm||0,at:re&&old&&old.at||new Date().toISOString()},x.u?{u:x.u}:{k:x.k});if(!save())return;if(old&&!(old.u&&old.u==x.u))vDrop(old);if(!re)track("video_added");vRef(t)}
+async function vFind(){const L=await vPick(true);if(!L.length)return;const T=evs().flatMap(e=>e.fiche?(e.fiche.tirs||[]).filter(t=>t.vid):[]);let n=0;
+ for(const x of L){const t=T.find(t=>t.vid.s==x.s&&t.vid.n==x.n)||T.find(t=>t.vid.s&&t.vid.s==x.s);if(!t)continue;const y=await vKeep(x);if(y){vSet(t,y,1);n++}}
+ toast(n?`${n} vidéo${n>1?"s":""} retrouvée${n>1?"s":""}.`:"Aucune de ces vidéos ne correspond à tes tirs.")}
+document.addEventListener("click",async e=>{const b=e.target.closest(".vt[data-vid]");if(!b)return;const t=tFind(b.dataset.vid);if(!t)return;
+ if(!t.vid){const[x]=await vPick();const y=x&&await vKeep(x);if(y)vSet(t,y);return}
+ const u=await vSrc(t.vid),ad=t.vid.at?new Date(t.vid.at):null;
+ const m=modal(`<h2>Vidéo du tir · ${esc(tname(t))}</h2>${u?`<video controls playsinline autoplay src="${u}" style="width:100%;max-height:60vh;background:#000;border-radius:8px"></video>`:""}<p class="mut sans" id="vd-ko" style="${u?"display:none;":""}margin:6px 0">Vidéo introuvable sur ce téléphone${t.vid.n?" ("+esc(t.vid.n)+")":""}.</p>${ad?`<p class="mut sans" style="margin:6px 0 0;font-size:.85rem">Ajoutée le ${ad.toLocaleDateString("fr-BE")} à ${ad.toLocaleTimeString("fr-BE",{hour:"2-digit",minute:"2-digit"})}</p>`:""}<div class="row" style="margin-top:12px"><button class="s" id="vd-r">${u?"Remplacer":"Retrouver mes vidéos"}</button><button class="s" id="vd-x">Retirer</button></div>`,"3");
+ let miss=!u;const v=m.querySelector("video");if(v)v.onerror=()=>{v.remove();$("#vd-ko").style.display="";$("#vd-r").textContent="Retrouver mes vidéos";miss=true};
+ $("#vd-r").onclick=async()=>{closeM("3");if(miss)return vFind();const[x]=await vPick();const y=x&&await vKeep(x);if(y)vSet(t,y)};
+ $("#vd-x").onclick=()=>{const old=t.vid;delete t.vid;if(save())vDrop(old);closeM("3");vRef(t)}});
 document.addEventListener("click",e=>{const i=e.target.closest(".ph img[data-pid]");if(i)modal(`<img data-pid="${i.dataset.pid}" alt="Photo" style="width:100%;border-radius:8px;margin-top:22px">`,"3")});
 
 /* ---------- commentaires (bêta) ---------- */
@@ -819,37 +852,39 @@ function nlModal(auto){modal(`<h2 style="margin-top:0">Tu aimes ChasseLog ?</h2>
  document.body.appendChild(d);d.querySelector("button").onclick=()=>d.remove()})();
 
 /* ---------- installation : écran d'aide quand ChasseLog est ouvert dans le navigateur d'un téléphone ---------- */
-let BIP=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();BIP=e;const b=document.getElementById("in-go");if(b)b.hidden=false});
 (()=>{if(IS_APP)return;const ua=navigator.userAgent||"",q=(location.search.match(/[?&]install=?(\w*)/)||[])[1];
  const sa=["standalone","fullscreen","minimal-ui"].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true;
  if(q==null){if(sa||location.hostname=="raw.githack.com"||/FBAN|FBAV|FB_IAB|FBIOS|Messenger|Instagram/i.test(ua))return;try{if(/[?&]web\b/.test(location.search))sessionStorage.setItem("chasselog-skipinst","1");if(sessionStorage.getItem("chasselog-skipinst"))return}catch(e){}}
- let ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/i.test(ua);
- if(q=="ios"||q=="ios26"){ios=true;and=false}else if(q=="android"){and=true;ios=false}
- if(!ios&&!and)return;
- const safari=ios&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua),chrome=and&&/Chrome\//.test(ua)&&!/SamsungBrowser|Firefox|EdgA|OPR|YaBrowser|DuckDuckGo/.test(ua);
+ const ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)||q=="ios"||q=="ios26";
+ if(!ios)return;
+ const safari=!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(ua);
  const st=(n,t,img)=>`<div class="in-st"><div class="in-t"><span>${n}</span><p>${t}</p></div>${img?`<img src="install/${img}" alt="" loading="${n>1?"lazy":"eager"}">`:""}</div>`;
- const steps=and?st(1,"Touche les <b>3 points ⋮</b> en haut à droite de l'écran","android-1.jpg")+st(2,"Choisis <b>« Installer et créer un raccourci »</b>","android-2.jpg")+st(3,"Choisis <b>« Installer »</b>, puis confirme","android-3.jpg")+st(4,"C'est fait : ouvre ChasseLog depuis l'icône de ton <b>écran d'accueil</b>")
-  :st(1,"Touche le bouton <b>Partager</b> <svg class=\"in-ic\" viewBox=\"0 0 28 30\"><path d=\"M14 2v17M8 8l6-6 6 6M9 12H5v16h18V12h-4\" fill=\"none\" stroke=\"#007aff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg> en bas de l'écran.<br><span class=\"in-m\">Tu ne le vois pas ? Touche d'abord <b>•••</b> en bas à droite, puis <b>Partager</b>.</span>","ios-1.jpg")+st(2,"Fais défiler et choisis <b>« Sur l'écran d'accueil »</b> <span class=\"in-m\">(touche <b>« Plus »</b> s'il n'apparaît pas)</span>","ios-2.jpg")+st(3,"Touche <b>« Ajouter »</b> en haut à droite <span class=\"in-m\">(si « Ouvrir comme app web » apparaît, laisse-le activé)</span>","ios-3.jpg")+st(4,"C'est fait : ouvre ChasseLog depuis l'icône de ton <b>écran d'accueil</b>");
- const warn=and&&/Firefox/.test(ua)?`<div class="in-w">Dans <b>Firefox</b> : touche le menu <b>⋮</b>, puis <b>« Installer »</b> (ou « Ajouter à l'écran d'accueil »).</div>`:and&&!chrome?`<div class="in-w">Pour installer ChasseLog, utilise <b>Google Chrome</b>.<a class="in-b" href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end">Ouvrir dans Chrome</a></div>`
-  :ios&&!safari?`<div class="in-w">Pour installer ChasseLog sur iPhone, ouvre ce lien dans <b>Safari</b> (copie-le et colle-le dans Safari).</div>`:"";
- const o=document.createElement("div");o.id="inst";o.className=and?"in-and"+(chrome?" in-p":""):"in-ios";
+ const steps=st(1,"Touche le bouton <b>Partager</b> <svg class=\"in-ic\" viewBox=\"0 0 28 30\"><path d=\"M14 2v17M8 8l6-6 6 6M9 12H5v16h18V12h-4\" fill=\"none\" stroke=\"#007aff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg> en bas de l'écran.<br><span class=\"in-m\">Tu ne le vois pas ? Touche d'abord <b>•••</b> en bas à droite, puis <b>Partager</b>.</span>","ios-1.jpg")+st(2,"Fais défiler et choisis <b>« Sur l'écran d'accueil »</b> <span class=\"in-m\">(touche <b>« Plus »</b> s'il n'apparaît pas)</span>","ios-2.jpg")+st(3,"Touche <b>« Ajouter »</b> en haut à droite <span class=\"in-m\">(si « Ouvrir comme app web » apparaît, laisse-le activé)</span>","ios-3.jpg")+st(4,"C'est fait : ouvre ChasseLog depuis l'icône de ton <b>écran d'accueil</b>");
+ const warn=!safari?`<div class="in-w">Pour installer ChasseLog sur iPhone, ouvre ce lien dans <b>Safari</b> (copie-le et colle-le dans Safari).</div>`:"";
+ const o=document.createElement("div");o.id="inst";o.className="in-ios";
  o.innerHTML=`<div class="in-w0"><div class="in-hd"><img src="icons/icon-192.png" alt=""><div><h1>Installe ChasseLog</h1><p>sur ton écran d'accueil, comme une vraie appli</p></div></div>
  <p class="in-i">Tu es dans ton navigateur internet. Ajoute ChasseLog à ton téléphone en 3 étapes : c'est gratuit, sans compte, et tes données restent sur ton téléphone.</p>
- ${warn}<button class="in-b in-go" id="in-go" hidden>Installer ChasseLog</button>
+ ${warn}
  <div id="in-ss">${steps}</div>
- <p class="in-i in-sm">Déjà installée ? Ouvre-la depuis l'icône ChasseLog de ton écran d'accueil.</p>${and?`<details class="in-hp"><summary>Je ne trouve pas « Installer » dans le menu</summary><ol>
- <li><b>Xiaomi, Redmi, Poco :</b> Paramètres › Applications › Gérer les applications › <b>Chrome</b> › Autres autorisations › <b>Raccourcis sur l'écran d'accueil</b> › Autoriser. Ferme Chrome complètement puis rouvre ce lien. <i>L'option n'existe pas ou reste grisée ? Passe directement à la solution 4.</i></li>
- <li><b>Mets Chrome à jour</b> dans le Play Store, puis réessaie.</li>
- <li>Si tu utilises un autre écran d'accueil (launcher) que celui d'origine, repasse temporairement sur celui du téléphone.</li>
- <li><b>Toujours rien ?</b> Installe <b>Firefox</b> depuis le Play Store, ouvre ce lien dedans, puis menu ⋮ › <b>Installer</b> (ou « Ajouter à l'écran d'accueil »).</li>
-</ol></details>`:""}</div>
- ${and&&chrome?`<div class="in-ar" aria-hidden="true"><span>Touche les 3 points ⋮ ici</span><svg viewBox="0 0 40 60" width="30" height="46"><path d="M20 56V10M6 24L20 8l14 16" fill="none" stroke="#f5b83d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`:""}`;
+ <p class="in-i in-sm">Déjà installée ? Ouvre-la depuis l'icône ChasseLog de ton écran d'accueil.</p></div>
+`;
  document.body.appendChild(o);document.documentElement.classList.add("in-on");
- const done=()=>{$("#in-ss").innerHTML=st("✓","<b>ChasseLog est installée !</b> Tu peux fermer cet onglet et l'ouvrir depuis ton écran d'accueil.");const g=$("#in-go");if(g)g.hidden=true};
- if(BIP)$("#in-go").hidden=false;
- $("#in-go").onclick=async()=>{if(!BIP)return;try{BIP.prompt();const r=await BIP.userChoice;if(r&&r.outcome=="accepted")done()}catch(e){}BIP=null;$("#in-go").hidden=true};
- addEventListener("appinstalled",done);
  })();
+
+/* ---------- version web sur Android : passage obligatoire à l'app Google Play (sauf « Je n'ai pas Google Play ») ---------- */
+(()=>{if(IS_APP||!/Android/i.test(navigator.userAgent||""))return;if(location.hostname=="raw.githack.com")return;
+ try{if(localStorage.getItem("chasselog-noplay"))return}catch(e){}
+ const d=document.createElement("div");d.id="apk";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
+ d.innerHTML=`<img src="icons/icon-192.png" alt=""><h1>ChasseLog passe en app Android</h1><p>La version web n'est plus disponible sur Android.</p>
+<div class="apk-st"><b>1</b><div><p>Sauvegarde ton carnet</p><button class="s" id="apk-ex">Exporter la sauvegarde complète</button></div></div>
+<div class="apk-st"><b>2</b><div><p>Installe l'app</p><button class="p" id="apk-gp">Ouvrir Google Play</button></div></div>
+<div class="apk-st"><b>3</b><div><p>Ouvre l'app : Menu › Importer un calendrier, puis choisis le fichier <i>chasselog.json</i></p></div></div>
+<button id="apk-web">Je n'ai pas Google Play</button>`;
+ document.body.appendChild(d);document.documentElement.classList.add("in-on");
+ $("#apk-ex").onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{dl("chasselog.json","application/json",await exportJSON())}catch(x){alert("L'export a échoué. Réessaie.")}b.disabled=false};
+ $("#apk-gp").onclick=()=>window.open("https://play.google.com/store/apps/details?id=be.chasselog.app","_blank","noopener");
+ $("#apk-web").onclick=()=>{try{localStorage.setItem("chasselog-noplay","1")}catch(e){}d.remove();document.documentElement.classList.remove("in-on")};
+})();
 
 /* ---------- visite guidée « Découvre l'application » ---------- */
 const TAPS={"bang":[195,793],"cpl":[283.1,101.5],"dadd":[195,129.1],"dvid":[73.3,421.8],"fab":[344,796],"fsave":[261.3,804.8],"kg":[250,501.3],"mdoc":[149.5,312],"mn":[30,26],"mtro":[149.5,354],"muok":[285,807],"ok":[261.3,813.9],"om":[198.2,156.9],"ouv":[149.5,186],"plus":[80.7,200.5],"psok":[330.8,762.3],"pst":[195,26],"sang":[71.7,172.8],"save":[285.5,813],"share":[195,152.3],"sprev":[258,80.6],"stats":[46,796],"tabplus":[344,464.2],"tb":[195,458],"tgg":[195,484.5],"tgrid":[351.5,171.6],"title":[195,276.5],"tka":[329,501.3],"tok":[195,807.2],"tro1":[249,523.3],"mout":[149.5,396],"oiv":[195,654]};
@@ -860,7 +895,7 @@ const TOUR=[
  ["Invite un ami à ta journée","Envoie-lui l'invitation par WhatsApp ou SMS : la journée arrive toute prête dans son ChasseLog.",[["s","inv0"],["w",1300],["t","oiv"],["s","inv1"],["n","Écris son prénom, puis envoie le lien"],["w",3000],["s","inv2"],["n","Sa réponse met ta journée à jour"],["w",2800]]],
  ["Le jour J, le bouton BANG apparaît","Le jour de ta chasse, un gros bouton BANG s'affiche en bas du calendrier.",[["s","calday"],["w",900],["r","bang"],["w",3500]]],
  ["Encode ton numéro de poste","Touche « N° de poste » en haut de l'écran. Il reste affiché toute la journée.",[["s","calday"],["w",1200],["t","pst"],["s","poste"],["n","Tape ton numéro, puis valide"],["w",2600],["t","psok"],["s","calposte"],["n","« Poste n° 7 » reste affiché jusqu'au soir"],["w",2500]]],
- ["Un tir ? Appuie sur BANG !","Au poste, ton tir est encodé en quelques secondes. Le reste se complète le soir.",[["s","calposte"],["w",1200],["t","bang"],["s","pick"],["n","Choisis le gibier"],["w",2600],["t","sang"],["s","quick0"],["n","Choisis le résultat : prélevé, manqué ou blessé"],["w",2800],["t","plus"],["s","quick1"],["n","Le nombre d'animaux, les munitions, ta position GPS, et le sexe pour un sanglier"],["w",3400],["t","ok"],["s","calsaved"],["n","C'est enregistré !"],["w",2200]]],
+ ["Un tir ? Appuie sur BANG !","Au poste, ton tir est encodé en quelques secondes. Le reste se complète le soir.",[["s","calposte"],["w",1200],["t","bang"],["s","pick"],["n","Choisis le gibier"],["w",2600],["t","sang"],["s","quick0"],["n","Choisis le résultat : prélevé, manqué ou blessé"],["w",2800],["t","plus"],["s","quick1"],["n","Le nombre d'animaux, les munitions, ta position GPS, prise automatiquement, et le sexe pour un sanglier"],["w",3400],["t","ok"],["s","calsaved"],["n","C'est enregistré !"],["w",2200]]],
  ["Complète les infos en fin de journée","Le soir, ChasseLog te rappelle ce qu'il manque : poids vidé, cors, sexe, photo, tableau final et munitions.",[["s","calmd"],["n","Un rappel apparaît en fin de journée"],["w",2600],["t","cpl"],["s","fiche0"],["w",1500],["sl","fiche1"],["w",900],["t","kg"],["s","fiche2"],["n","Le poids vidé et la photo de chaque animal"],["w",3000],["sl","fiche2b"],["w",1200],["t","tb"],["s","tab1"],["n","Encode le tableau final de toute l'équipe"],["w",2400],["t","tgg"],["s","tab1b"],["w",1200],["t","tabplus"],["s","tab2"],["w",1800],["s","tab3"],["w",900],["t","tok"],["s","fiche3"],["w",1300],["t","fsave"],["s","mun0"],["n","Vérifie tes munitions de la journée"],["w",2800],["t","muok"],["s","sum0"],["n","Le résumé de ta journée"],["w",2600]]],
  ["Partage ta journée","Choisis le style et ce que tu affiches, puis partage ou télécharge une belle image de ta journée.",[["s","sum0"],["w",1300],["t","share"],["i","share"],["w",4000]]],
  ["Garde tes plus beaux trophées","Touche le massacre d'un grand gibier prélevé : il rejoint Mes trophées, avec sa photo, son lieu et ses mensurations.",[["s","fiche2"],["w",1300],["t","tka"],["s","fiche2t"],["n","L'animal est ajouté à Mes trophées"],["w",2600],["s","cal0"],["w",900],["t","mn"],["s","drawer"],["w",1200],["t","mtro"],["s","tro0"],["n","Tous tes trophées, avec leur photo"],["w",3000],["t","tro1"],["s","tro1a"],["n","Le lieu, la position du tir, l'arme…"],["w",3000],["sl","tro1"],["n","Les cors à gauche et à droite, les mensurations et un souvenir"],["w",3400],["s","tro0"],["w",900],["t","tgrid"],["s","tro2"],["n","Ou en grille, comme un tableau"],["w",2800]]],
@@ -1316,7 +1351,20 @@ function chooseEv(cb){const a=todayEvs();if(!a.length)return;if(a.length==1)retu
  modal(`<h2>Quelle journée ?</h2>${a.map(e=>`<button class="s li" data-ce="${e.id}">${esc(e.title)}</button>`).join("")}`);document.querySelectorAll("[data-ce]").forEach(b=>b.onclick=()=>{closeM();cb(b.dataset.ce)})}
 const curPoste=e=>e&&e.postes&&e.postes.length?e.postes[e.postes.length-1].n:null;
 const todayPoste=()=>{let best=null;todayEvs().forEach(e=>(e.postes||[]).forEach((x,i)=>{const k=x.ts||i;if(!best||k>=best.k)best={k,n:x.n}}));return best?best.n:null};
-function quickShot(id){track("bang");fe=id;fd=JSON.parse(JSON.stringify(S.ev[id].fiche||{tirs:[],photos:[],notes:"",tab:null,tabPhotos:[]}));fd.tabPhotos=fd.tabPhotos||[];fdClean=fkey();pickCtx={mode:"quick"};go("pick")}
+/* GPS du tir dès BANG : recherche lancée à l'appui, arrêt à ± 10 m ou après 60 s, seulement si la localisation est déjà autorisée ; un point placé à la main n'est jamais écrasé */
+let bgG=null;
+const bgStop=()=>{const g=bgG;bgG=null;if(!g)return;if(g.w!=null)navigator.geolocation.clearWatch(g.w);clearTimeout(g.to);gpsRef(g.tid)};
+async function bgStart(ev){bgStop();if(!navigator.geolocation)return;let st="";try{st=navigator.permissions?(await navigator.permissions.query({name:"geolocation"})).state:""}catch(e){}
+ const ok=st=="granted"||(st!="denied"&&(IS_APP||!st)&&localStorage.getItem("geo-ok")=="1");if(!ok||fe!=ev)return;
+ const g={ev,tid:quickTid,t0:Date.now(),best:null,loc:null,w:null};bgG=g;
+ g.to=setTimeout(()=>{if(bgG==g)bgStop()},60000);
+ g.w=navigator.geolocation.watchPosition(q=>{if(bgG!=g)return;if(Date.now()-g.t0>60000)return bgStop();const c=q.coords;if(g.best&&c.accuracy>=g.best.acc)return;g.best={lat:c.latitude,lng:c.longitude,acc:c.accuracy};bgApply();if(bgG==g&&c.accuracy<=10)bgStop()},
+  er=>{if(bgG==g&&er&&er.code==1)bgStop()},{enableHighAccuracy:true,maximumAge:0,timeout:60000})}
+function bgApply(){const g=bgG;if(!g||!g.tid||!g.best)return;const L={name:"Lieu du tir",lat:g.best.lat,lng:g.best.lng,acc:g.best.acc,gps:1},
+ e=S.ev[g.ev],A=[fe==g.ev&&fd?fd.tirs.find(t=>t.id==g.tid):null,e&&e.fiche?e.fiche.tirs.find(t=>t.id==g.tid):null].filter(Boolean);
+ if(A.some(t=>t.loc&&!(g.loc&&t.loc.lat==g.loc.lat&&t.loc.lng==g.loc.lng)))return bgStop();
+ A.forEach(t=>t.loc=Object.assign({},L));g.loc=L;if(e&&e.fiche&&e.fiche.tirs.some(t=>t.id==g.tid))save();gpsRef(g.tid)}
+function quickShot(id){track("bang");fe=id;fd=JSON.parse(JSON.stringify(S.ev[id].fiche||{tirs:[],photos:[],notes:"",tab:null,tabPhotos:[]}));fd.tabPhotos=fd.tabPhotos||[];fdClean=fkey();pickCtx={mode:"quick"};quickTid=null;bgStart(id);go("pick")}
 function commonSp(){const vis=Object.values(visSp()).flat(),cnt={};evs().forEach(e=>e.fiche&&e.fiche.tirs.forEach(t=>cnt[t.sp]=(cnt[t.sp]||0)+1));
  const used=Object.keys(cnt).filter(x=>vis.includes(x)).sort((a,b)=>cnt[b]-cnt[a]),def=["Sanglier","Chevreuil","Cerf élaphe","Faisan","Lièvre","Canard colvert","Renard","Pigeon ramier","Bécasse des bois"].filter(x=>vis.includes(x));
  return[...new Set([...used,...def])].slice(0,6)}
@@ -1326,9 +1374,9 @@ const gpOrdC=(L,e)=>{const g=e&&e.gp;if(g!="g"&&g!="p")return L;const big=x=>(G[
 function rPick(){const e=S.ev[fe],qk=pickCtx&&pickCtx.mode=="quick",one=x=>`<button class="pk" data-pk="${esc(x)}">${sil(x,64)||'<span style="font-size:1.8rem;line-height:48px">🎯</span>'}<span>${esc(x)}</span></button>`,tile=x=>!qk&&CLS[x]&&XT[x]?XT[x].map(one).join(""):one(x);
  $("#app").innerHTML=`${BKB}<h1 style="margin-top:4px;padding-left:48px">Quel gibier ?</h1><p class="mut sans" style="margin-top:-6px;padding-left:48px">${e?esc(e.title):""}</p>
  <h2>Les plus courants</h2><div class="pkg">${gpOrdC(commonSp(),e).map(tile).join("")}</div>${gpOrd(Object.entries(visSp()),e).map(([g,a])=>`<h2>${esc(g)}</h2><div class="pkg">${a.map(tile).join("")}</div>`).join("")}<div style="height:40px"></div>`;
- $("#bk2").onclick=()=>{if(pickCtx&&pickCtx.mode=="quick"){pickCtx=null;go("cal")}else go("fiche")};
+ $("#bk2").onclick=()=>{if(pickCtx&&pickCtx.mode=="quick"){pickCtx=null;bgStop();go("cal")}else go("fiche")};
  document.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>{let sp=b.dataset.pk,sx=null;const fam=Object.keys(XT).find(f=>CLS[f]&&XT[f].includes(sp));if(fam){sx=sxc(fam)[XT[fam].indexOf(sp)];sp=fam}const t={id:"k"+Date.now(),sp,u:(gunOf(S.lastGun)||{}).type=="arc"?"f":UNIT(sp),r:"",k:1,n:1,h:0,p:0,m:0,loc:null,ok:false,sx,w:[],c:[],gun:gunOf(S.lastGun)?S.lastGun:null,poste:curPoste(S.ev[fe])};
-  fd.tirs.unshift(t);if(pickCtx&&pickCtx.mode=="quick")quickTid=t.id;pickCtx=null;go("fiche")})}
+  fd.tirs.unshift(t);if(pickCtx&&pickCtx.mode=="quick"){quickTid=t.id;if(bgG){bgG.tid=t.id;bgApply()}}pickCtx=null;go("fiche")})}
 function posteModal(id){const e=S.ev[id];e.postes=e.postes||[];
  const draw=()=>{modal(`<h2>Numéro de poste</h2><p class="mut sans" style="margin-top:-4px">${esc(e.title)}</p>
  ${e.postes.length?`<div class="sans" style="margin-bottom:8px">${e.postes.map((x,i)=>`<span class="chip">N° ${esc(x.n)} <small class="mut">${esc(x.h||"")}</small><button data-px="${i}" aria-label="Retirer">✕</button></span>`).join("")}</div>`:""}
@@ -1665,7 +1713,7 @@ function rArmes(){S.guns=S.guns||[];const cat=ag.type?ARMES[ag.type]:null,brandO
 /* ---------- rappels ---------- */
 const RM=()=>{if(!S.rem)S.rem={};const r=S.rem;if(r.sleep===undefined)r.sleep=false;if(!r.time)r.time="20:00";if(r.auto===undefined)r.auto=false;return r};
 const dueOf=e=>new Date(e.date+"T"+e.rem+":00").getTime();
-const APP_V="2026-11-08a",APP_URL="https://chasselog.be",INV_URL="https://chasselog.be/testeur.html";
+const APP_V="2026-11-18a",APP_URL="https://chasselog.be",INV_URL="https://chasselog.be/testeur.html";
 const REM_ON=false;
 async function syncRem(){if(!REM_ON)return;try{const RMs=RM(),now=Date.now();let old=[];try{old=JSON.parse(await DB.get("_rem")||"[]")}catch(x){}const fired=new Set(old.filter(x=>x.fired).map(x=>x.id+"|"+x.due));
  const list=RMs.sleep?[]:evs().filter(e=>e.rem&&!e.fiche&&!e.remDone&&now-dueOf(e)<36*36e5).map(e=>({id:e.id,title:e.title,date:e.date,due:dueOf(e),fired:fired.has(e.id+"|"+dueOf(e))}));await DB.put("_rem",JSON.stringify(list));
@@ -1940,7 +1988,7 @@ function openForm(id,ds,fromFiche){closeM();const e=id?S.ev[id]:{date:ds,title:"
   if(!hunt&&e.fiche)return alert("Cette journée a une fiche de chasse : elle ne peut pas devenir un évènement hors chasse.");
   const mode=hunt?$("#e-m").value:"",i=id||"e"+Date.now()+Math.floor(Math.random()*99);if(ft)e.time=ft;else delete e.time;e.desc=$("#e-n").value.trim();if(hunt)delete e.nh;else e.nh=true;
   if(id&&e.date!=d)delete e.remDone;S.ev[i]=Object.assign(e,{id:i,date:d,mode,title:$("#e-t").value.trim()||(hunt?mode||"Chasse":"Évènement"),role:rv,host:g?$("#e-h").value.trim():"",guests:g?[]:fg,place:fl});if(hunt&&gp!="m")S.ev[i].gp=gp;else delete S.ev[i].gp;
-  if(save()){if(!id){const pr={hunt,has_place:fl.lat!=null,fav:!!fl.fav,has_time:!!ft};if(IS_APP&&phOn()&&fl.lat!=null)provOf(fl.lat,fl.lng).then(p=>{if(p)pr.prov=p;track("day_created",pr)});else track("day_created",pr)}sel=d;cur=new Date(d+"T12:00");closeF();render();setTimeout(fillAddr,1500)}}
+  if(save()){if(!id){const pr={hunt,has_place:fl.lat!=null,fav:!!fl.fav,has_time:!!ft};if(IS_APP&&phOn()&&fl.lat!=null)provOf(fl.lat,fl.lng).then(p=>{if(p)pr.prov=p;track("day_created",pr)});else track("day_created",pr);rvAsk()}sel=d;cur=new Date(d+"T12:00");closeF();render();setTimeout(fillAddr,1500)}}
  full(`<h2 style="margin-top:0" id="e-h2">${id?"Modifier l'évènement":hunt?"Nouvelle journée de chasse":"Nouvel évènement"}</h2><div class="sunb" id="e-sun"></div><label>Titre</label><input id="e-t" value="${esc(e.title)}" placeholder="Chasse" autocomplete="off" autocapitalize="sentences">
  <div class="row"><div><label>Date</label><input type="date" id="e-d" value="${e.date}" ${e.fiche?`max="${tdy}"`:""}></div><div><div class="lbx"><span>Type de chasse</span><button type="button" id="e-hk" class="hk${hunt?" on":""}" aria-label="Journée de chasse" aria-pressed="${hunt}">✓</button></div><select id="e-m" ${hunt?"":"disabled"}>${ms.map(m=>`<option ${m==e.mode?"selected":""}>${esc(m)}</option>`).join("")}</select></div></div>
  <div class="seg gpm" id="e-gp">${[["g","Gros","grand gibier"],["p","Petit","petit gibier"],["m","Mixte","gros et petit"]].map(([k,l,t])=>`<button type="button" data-gp="${k}" class="${gp==k?"on":""}">${l}<small>${t}</small></button>`).join("")}</div>
@@ -2085,10 +2133,9 @@ function munAsk(next){const e=S.ev[fe],T=fd.tirs.filter(t=>t.r),us=["b","c","f"]
   document.querySelectorAll("[data-mc]").forEach(b=>b.onclick=()=>{const[u,d]=b.dataset.mc.split(":");M[u]=Math.max(0,M[u]+ +d);draw()});
   $("#mu-l").onclick=()=>{closeM("2");next()};
   $("#mu-ok").onclick=()=>{fd.mun=Object.assign({_s:munBase(fd)},M);fd.munOk=true;track("ammo_confirmed");closeM("2");next()}};draw()}
-function saveFiche(){if(!prepSave())return;const go2=()=>{S.ev[fe].fiche=fd;if(save()){track("fiche_saved",{shots:fd.tirs.length,tab:!!fd.tab,photos:fd.photos.length});go("sum");gc();woundSync(true)}};if(munDue(false))munAsk(go2);else go2()}
+function saveFiche(){if(!prepSave())return;const go2=()=>{S.ev[fe].fiche=fd;if(save()){track("fiche_saved",{shots:fd.tirs.length,tab:!!fd.tab,photos:fd.photos.length});go("sum");gc();woundSync(true);rvAsk()}};if(munDue(false))munAsk(go2);else go2()}
 const canClose=e=>e&&!e.nh&&e.role!="trq"&&!e.closed&&e.date==iso(new Date());
-function saveClose(force){if(!prepSave())return;if(!force&&closeWarn(fd,()=>saveClose(true),t=>{if(!t)return;t.ok=false;detOpen.add(t.id);render();const c=$("#tc-"+t.id);if(c)c.scrollIntoView({block:"center"})}))return;const go2=()=>{const e=S.ev[fe];e.fiche=fd;e.closed=true;if(save()){track("day_closed",{shots:fd.tirs.length,tab:!!fd.tab});toast("Journée clôturée.");go("sum");gc();woundSync(true)}};if(munDue(true))munAsk(go2);else go2()}
-function backFiche(){if(quickTid){modal(`<h2>Abandonner ce tir ?</h2><p class="sans">Il n'a pas encore été enregistré.</p><div class="row"><button class="s" id="q-k">Continuer</button><button class="p" id="q-a" style="background:var(--acc2)">Abandonner</button></div>`);$("#q-k").onclick=()=>closeM();$("#q-a").onclick=()=>{closeM();quickTid=null;go("cal")};return}
+function backFiche(){if(quickTid){modal(`<h2>Abandonner ce tir ?</h2><p class="sans">Il n'a pas encore été enregistré.</p><div class="row"><button class="s" id="q-k">Continuer</button><button class="p" id="q-a" style="background:var(--acc2)">Abandonner</button></div>`);$("#q-k").onclick=()=>closeM();$("#q-a").onclick=()=>{closeM();quickTid=null;bgStop();go("cal")};return}
  sync();const to=S.ev[fe].fiche?"sum":"cal";if(fkey()==fdClean)return go(to);
  modal(`<h2>Enregistrer la saisie ?</h2><p class="sans">Tu as modifié cette fiche sans l'enregistrer.</p><div class="row"><button class="s" id="q-n">Annuler</button><button class="p" id="q-y">Enregistrer</button></div><p class="mut sans">« Annuler » quitte la fiche sans enregistrer ta saisie.</p>`);
  $("#q-y").onclick=()=>{closeM();saveFiche()};$("#q-n").onclick=()=>{closeM();go(to)}}
@@ -2100,6 +2147,8 @@ const sumBand=A=>A.a?`<div class="sumb"><div><b>${A.a}</b><span>${A.a>1?"animaux
 const tLine=(t,click)=>{const nm=tname(t),R=RES[t.r]||["cb","À compléter"],ms=tMiss(t);
  return `<${click?`button class="tln" data-o="${t.id}"`:'div class="tln"'}>${sil(nm,44)}<span class="w"><b>${esc(nm)}${t.r!="m"&&t.k>1?" × "+t.k:""}${nTro(t)?` <span class="trmk" title="Dans Mes trophées">Trophée${nTro(t)>1?"×"+nTro(t):""}</span>`:""}</b><small>${t.n} ${(t.n>1?UL[t.u]:UL[t.u].slice(0,-1)).toLowerCase()}${ms.length?` · <em>${ms.join(" · ")}</em>`:""}${t.loc&&t.loc.gps?" · ":""}</small></span><span class="chip2 ${R[0]}">${R[1]}</span>${click?'<span class="chev">›</span>':""}</${click?"button":"div"}>`};
 let detOpen=new Set();
+const gpsLab=t=>t.loc&&t.loc.gps?`Position du tir enregistrée<small>${t.loc.acc!=null?"± "+Math.round(t.loc.acc)+" m · ":""}${bgG&&bgG.tid==t.id?"prise au BANG · ":""}touche pour mettre à jour</small>`:t.loc?`Lieu du tir : ${esc(lieu(t.loc)=="Lieu du tir"?"point placé sur la carte":lieu(t.loc))}`:bgG&&bgG.tid==t.id?`Recherche de la position du tir…<small>démarrée au BANG à ${new Date(bgG.t0).toLocaleTimeString("fr-BE")}</small>`:`Enregistrer ma position<small>là où je suis posté au moment du tir</small>`;
+function gpsRef(id){const b=id&&view=="fiche"&&fd&&document.querySelector(`[data-gps="${id}"]`),t=b&&fd.tirs.find(x=>x.id==id);if(!t)return;b.classList.toggle("on",!!t.loc);b.lastElementChild.innerHTML=gpsLab(t)}
 function rFiche(){const e=S.ev[fe],nt=fd.tab?Object.values(fd.tab).reduce((a,b)=>a+b,0):0,Q=quickTid&&fd.tirs.find(t=>t.id==quickTid);
  if(quickTid&&!Q){quickTid=null;setTimeout(()=>go("cal"));return}
  const detail=(t,qk)=>{if(troOk(t)&&t.p)return detA(t,qk);const k=needK(t);if(!k||!t.p)return"";t[k]=t[k]||[];
@@ -2122,7 +2171,7 @@ function rFiche(){const e=S.ev[fe],nt=fd.tab?Object.values(fd.tab).reduce((a,b)=
   <div class="rh">Résultat du tir</div>
   <div class="rt">${[["p","✅","Prélevé"],["m","❌","Manqué"],["b","🩸","Blessé"]].map(([r,i,l])=>`<button data-r="${t.id}:${r}" class="r-${r}${t.r==r?" on":""}"><span>${i}</span>${l}</button>`).join("")}</div>
   ${t.r?`<div class="cnt2">${t.r!="m"?stp(t,t.r=="p"?"Animaux prélevés":"Animaux concernés","k",t.k):""}${stp(t,U+" tirées","n",t.n,hasArc()?`<span class="useg">${["b","c","f"].map(u=>`<button data-uu="${t.id}:${u}" class="${t.u==u?"on":""}">${UL[u]}</button>`).join("")}</span>`:`<button class="lnk" data-u="${t.id}">⇄ ${t.u=="b"?"cartouches":"balles"}</button>`)}</div>${t.u=="f"?flPick(t):""}`:'<p class="mut" style="margin:10px 2px 0;font-size:.88rem">Choisis le résultat : tu pourras ensuite indiquer le nombre d\'animaux et de munitions.</p>'}
-  <div class="gpsw"><button class="gpsb${t.loc?" on":""}" data-gps="${t.id}"><span class="i"></span><span>${t.loc&&t.loc.gps?`Position du tir enregistrée<small>${t.loc.acc!=null?"± "+Math.round(t.loc.acc)+" m · ":""}touche pour mettre à jour</small>`:t.loc?`Lieu du tir : ${esc(lieu(t.loc)=="Lieu du tir"?"point placé sur la carte":lieu(t.loc))}`:`Enregistrer ma position<small>là où je suis posté au moment du tir</small>`}</span></button>${qk?"":`<div class="gpsl"><button type="button" data-l="${t.id}">${t.loc?"Ajuster sur la carte":"ou choisir sur la carte"}</button></div>`}</div>
+  <div class="gpsw"><button class="gpsb${t.loc?" on":""}" data-gps="${t.id}"><span class="i"></span><span>${gpsLab(t)}</span></button>${qk?"":`<div class="gpsl"><button type="button" data-l="${t.id}">${t.loc?"Ajuster sur la carte":"ou choisir sur la carte"}</button></div>`}</div>
   <details class="tdet" data-dt="${t.id}"${op?" open":""}><summary>＋ ${t.r=="p"?(troOk(t)?((qk?"":aFk(t)=="w"?"Poids vidé, ":"Cors, ")+(t.sp=="Sanglier"?"sexe, ":"")+(qk?"arme":t.p>1?"photos, trophées, arme":"photo, trophée, arme")).replace(/^./,c=>c.toUpperCase()):qk?"Arme":(needK(t)?(needK(t)=="w"?"Poids, ":"Cors, "):"")+"photo, arme"):"Arme"}</summary>
    ${t.r=="p"?detail(t,qk):""}
    ${(S.guns||[]).length?`<label class="sans" style="display:flex;align-items:center;gap:8px;margin-top:10px">${gunIc(16,(gunOf(t.gun)||{}).type||"carabine")}<select data-gn="${t.id}" style="flex:1;margin:0"><option value="">Arme utilisée…</option>${S.guns.map(g=>`<option value="${g.id}" ${t.gun==g.id?"selected":""}>${esc(gl(g))}</option>`).join("")}</select></label>`:`<p class="mut sans" style="margin:10px 0 0">${gunIc(14)} Ajoute tes armes via le menu pour les choisir ici.</p>`}
@@ -2141,8 +2190,7 @@ function rFiche(){const e=S.ev[fe],nt=fd.tab?Object.values(fd.tab).reduce((a,b)=
  <label>Notes</label><textarea id="f-notes" rows="3">${esc(fd.notes)}</textarea>
  <p class="mut sans swh">‹ Glisse vers la droite pour modifier la journée (titre, date, lieu…)</p><div style="height:90px"></div>`;
  if(Q){Q.ok=false;$("#app").classList.add("quick");$("#app").innerHTML=`${BKB}<div style="padding-left:48px;min-height:44px"></div>${ed(Q,true)}<div style="height:110px"></div>`;
-  $("#bk2").onclick=backFiche;fbar(backFiche,()=>{if(!Q.r)return toast("Choisis le résultat du tir.");Q.ok=true;tfix(Q);syncTab(fd);S.ev[fe].fiche=fd;quickTid=null;detOpen.clear();if(save()){track("shot_saved",{result:Q.r,animals:Q.k,ammo:Q.n,gps:!!(Q.loc&&Q.loc.gps),sex:!!Q.sx||(Q.sg||[]).some(Boolean),from:"bang"});toast(Q.r=="b"?"Tir enregistré. Blessé ou incertain : à confirmer dans « Mes résultats ».":"Tir enregistré.");go("cal");gc();woundSync(true)}},"✓ Enregistrer","Annuler")}
- else if(canClose(e)){fbar(backFiche,saveClose,"Enregistrer et clôturer la journée");const a=document.createElement("button");a.className="s";a.id="f-nc";a.textContent="Enregistrer sans clôturer la journée";a.style.cssText="width:100%;margin-top:10px;font-size:.88rem";a.onclick=saveFiche;const sp=$("#app").lastElementChild;$("#app").insertBefore(a,sp&&sp.style&&sp.style.height?sp:null)}
+  $("#bk2").onclick=backFiche;fbar(backFiche,()=>{if(!Q.r)return toast("Choisis le résultat du tir.");Q.ok=true;tfix(Q);syncTab(fd);S.ev[fe].fiche=fd;quickTid=null;detOpen.clear();if(save()){track("shot_saved",{result:Q.r,animals:Q.k,ammo:Q.n,gps:!!(Q.loc&&Q.loc.gps),sex:!!Q.sx||(Q.sg||[]).some(Boolean),from:"bang"});toast(Q.r=="b"?"Tir enregistré. Blessé ou incertain : à confirmer dans « Mes résultats ».":"Tir enregistré.");go("cal");gc();woundSync(true);rvAsk()}},"✓ Enregistrer","Annuler")}
  else fbar(backFiche,saveFiche);
  const T=id=>fd.tirs.find(t=>t.id==id);
  if($("#a-b"))$("#a-b").onclick=()=>{sync();pickCtx={mode:"fiche"};go("pick")};
@@ -2162,8 +2210,8 @@ function rFiche(){const e=S.ev[fe],nt=fd.tab?Object.values(fd.tab).reduce((a,b)=
  document.querySelectorAll("[data-uu]").forEach(b=>b.onclick=()=>{sync();const[id,u]=b.dataset.uu.split(":"),t=T(id),g=gunOf(t.gun);t.u=u;if(u=="f"){const arcs=(S.guns||[]).filter(x=>x.type=="arc");if((!g||g.type!="arc")&&arcs.length==1)t.gun=arcs[0].id}else if(g&&g.type=="arc")t.gun=null;render()});
  document.querySelectorAll("[data-fls]").forEach(x=>x.onchange=()=>{sync();const t=T(x.dataset.fls),[gid,fid]=x.value.split("|"),g=gunOf(gid),f=g&&(g.ar||[]).find(y=>y.id==fid);if(!f)return;t.fl=Object.assign({},f);t.gun=gid;S.lastGun=gid;S.lastFl=fid;save()});
  document.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{sync();const t=T(b.dataset.x);modal(`<h2>Retirer ce tir ?</h2><p class="sans">${esc(tname(t))} · ${(RES[t.r]||["","à compléter"])[1]}</p><div class="row"><button class="s" id="rx-n">Annuler</button><button class="p" id="rx-y" style="background:var(--acc2)">Retirer</button></div>`,"2");$("#rx-n").onclick=()=>closeM("2");$("#rx-y").onclick=()=>{closeM("2");fd.tirs=fd.tirs.filter(x=>x.id!=t.id);render()}});
- document.querySelectorAll("[data-gps]").forEach(b=>b.onclick=()=>{sync();const t=T(b.dataset.gps);gpsCapture(t.loc&&t.loc.gps?t.loc:null,g=>{t.loc={name:"Lieu du tir",lat:g.lat,lng:g.lng,acc:g.acc,gps:1};toast("Position du tir enregistrée.");render()})});
- document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{sync();const t=T(b.dataset.l);pickLoc(t.loc||e.place,p=>{t.loc=p;render()},t.loc?()=>{t.loc=null;render()}:null)});
+ document.querySelectorAll("[data-gps]").forEach(b=>b.onclick=()=>{sync();const t=T(b.dataset.gps);if(bgG&&bgG.tid==t.id)bgStop();gpsCapture(t.loc&&t.loc.gps?t.loc:null,g=>{t.loc={name:"Lieu du tir",lat:g.lat,lng:g.lng,acc:g.acc,gps:1};toast("Position du tir enregistrée.");render()})});
+ document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{sync();const t=T(b.dataset.l);if(bgG&&bgG.tid==t.id)bgStop();pickLoc(t.loc||e.place,p=>{t.loc=p;render()},t.loc?()=>{t.loc=null;render()}:null)});
  document.querySelectorAll("[data-rp]").forEach(b=>b.onclick=()=>{sync();fd.photos.splice(+b.dataset.rp,1);render()});
  document.querySelectorAll("[data-gn]").forEach(x=>x.onchange=()=>{sync();const t=T(x.dataset.gn);t.gun=x.value||null;if(t.gun)S.lastGun=t.gun;const g=gunOf(t.gun);if(g&&g.type=="arc")t.u="f";else if(t.u=="f"&&g)t.u=UNIT(t.sp);save();render()});
  document.querySelectorAll("[data-tph]").forEach(b=>b.onclick=()=>{sync();const t=T(b.dataset.tph);photoPick(async fs=>{t.ph=t.ph||[];for(const f of fs)t.ph.push(await addPhoto(f));detOpen.add(t.id);render()},true)});
@@ -2264,7 +2312,7 @@ function rSum(){const e=S.ev[fe],f=e.fiche,a=agg([e]),cnt={};if(syncTab(f))save(
    <div class="sr"><span class="lb">Résultat</span><span class="chip2 ${(RES[t.r]||["cb"])[0]}">${(RES[t.r]||["","–"])[1]}${t.r!="m"&&t.k>1?" × "+t.k:""}</span></div><div class="sr"><span class="lb">${ic(t.u,26)}${UL[t.u]} tirées</span><b>${t.n}</b></div>
    ${ex.length?`<div class="sr"><span class="lb">${t.sp=="Sanglier"?"Poids":"Nombre de cors"}</span><b>${ex.join(" · ")}</b></div>`:""}
    ${gunOf(t.gun)?`<div class="sr"><span class="lb">${gunIc(16,gunOf(t.gun).type)}Arme</span><b style="text-align:right">${esc(gl(gunOf(t.gun)))}</b></div>`:""}${t.u=="f"&&t.fl?`<div class="sr"><span class="lb">Flèche</span><b style="text-align:right">${esc(flL(t.fl))}</b></div>`:""}
-   ${(t.ph||[]).length?`<div class="ph" style="margin-top:8px">${t.ph.map(x=>`<img data-pid="${x}" alt="Photo de l'animal">`).join("")}</div>`:""}
+   <div class="ph" style="margin-top:8px">${(t.ph||[]).map(x=>`<img data-pid="${x}" alt="Photo de l'animal">`).join("")}${vidTile(t)}</div>
    <p class="mut" style="margin:8px 0 10px">${esc(lieu(t.loc||e.place))} ${link(t.loc||e.place)}</p><button class="p" data-et="${t.id}" style="width:100%">Modifier ce tir</button></div>`};
   modal(`<h2 style="display:flex;align-items:center;gap:8px;margin-top:0">${sil(k,44)}<span>${esc(k)}</span></h2>${ts.length?ts.map(one).join(""):'<p class="mut sans">Le détail de ce tir n\'a pas été encodé (tableau final saisi directement).</p><button class="p" data-et="" style="width:100%">Modifier la fiche</button>'}`);
   document.querySelectorAll("#mo [data-et]").forEach(x=>x.onclick=()=>{const id=x.dataset.et;closeM();openFiche(fe);const t=fd.tirs.find(q=>q.id==id);if(t){t.ok=false;render();const el=document.querySelector(`[data-v="${id}"]`);if(el)el.scrollIntoView({block:"center"})}})})}

@@ -72,6 +72,16 @@ edit(manifest, x => {
   return x.slice(0, i) + w.slice(1) + "    " + x.slice(i);
 });
 
+// 2 ter. Demande de note Google Play (API In-App Review)
+const appGradle = join(app, "build.gradle");
+edit(appGradle, x => {
+  if (x.includes("com.google.android.play:review")) return x;
+  const i = x.search(/dependencies\s*\{/);
+  must(i >= 0, "bloc dependencies introuvable dans app/build.gradle");
+  const j = x.indexOf("{", i) + 1;
+  return x.slice(0, j) + '\n    implementation "com.google.android.play:review:2.0.2"' + x.slice(j);
+});
+
 // 3. Icônes (préparées dans capacitor/res)
 cpSync(join(cap, "res"), res, { recursive: true });
 

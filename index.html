@@ -739,7 +739,7 @@ async function vHyd(){for(const el of document.querySelectorAll("video[data-vk]:
 const CAM='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="6.5" width="13" height="11" rx="2"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/></svg>';
 const vRef=t=>{const b=document.querySelector(`.vt[data-vid="${t.id}"]`);if(b){b.outerHTML=vidTile(t);vHyd()}};
 async function vPick(multi){if(IS_APP){const M=NP("ChasseLogMedia");if(!M)return[];try{const r=await M.pickVideos({multiple:!!multi});return(r.videos||[]).map(x=>({u:x.uri,n:x.name||"",s:x.size||0,lm:x.lm||0,d:x.dur||0}))}catch(e){return[]}}
- return new Promise(res=>{const i=document.createElement("input");i.type="file";i.accept="video/*";i.multiple=!!multi;i.onchange=()=>res([...i.files].map(f=>({f,n:f.name,s:f.size,lm:f.lastModified||0})));i.click()})}
+ return new Promise(res=>{const i=document.createElement("input");i.type="file";i.accept="video/*";i.multiple=!!multi;i.hidden=true;document.body.append(i);i.oncancel=()=>{i.remove();res([])};i.onchange=()=>{i.remove();res([...i.files].map(f=>({f,n:f.name,s:f.size,lm:f.lastModified||0})))};i.click()})}
 async function vKeep(x){if(x.u)return x;if(x.s>VMAX){toast("Vidéo trop lourde (plus de 100 Mo).");return null}
  try{const q=navigator.storage&&navigator.storage.estimate&&await navigator.storage.estimate();if(q&&q.quota&&q.quota-q.usage<x.s*1.2){toast("Pas assez de place sur le téléphone pour cette vidéo.");return null}}catch(e){}
  const k="v"+pid().slice(1);try{await DB.put(k,x.f)}catch(e){toast("Vidéo non enregistrée : pas assez de place.");return null}
@@ -1714,7 +1714,7 @@ function rArmes(){S.guns=S.guns||[];const cat=ag.type?ARMES[ag.type]:null,brandO
 /* ---------- rappels ---------- */
 const RM=()=>{if(!S.rem)S.rem={};const r=S.rem;if(r.sleep===undefined)r.sleep=false;if(!r.time)r.time="20:00";if(r.auto===undefined)r.auto=false;return r};
 const dueOf=e=>new Date(e.date+"T"+e.rem+":00").getTime();
-const APP_V="2026-12-07a",APP_URL="https://chasselog.be",INV_URL="https://chasselog.be/testeur.html";
+const APP_V="2026-12-08a",APP_URL="https://chasselog.be",INV_URL="https://chasselog.be/testeur.html";
 const REM_ON=false;
 async function syncRem(){if(!REM_ON)return;try{const RMs=RM(),now=Date.now();let old=[];try{old=JSON.parse(await DB.get("_rem")||"[]")}catch(x){}const fired=new Set(old.filter(x=>x.fired).map(x=>x.id+"|"+x.due));
  const list=RMs.sleep?[]:evs().filter(e=>e.rem&&!e.fiche&&!e.remDone&&now-dueOf(e)<36*36e5).map(e=>({id:e.id,title:e.title,date:e.date,due:dueOf(e),fired:fired.has(e.id+"|"+dueOf(e))}));await DB.put("_rem",JSON.stringify(list));

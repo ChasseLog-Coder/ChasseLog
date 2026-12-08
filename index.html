@@ -216,7 +216,7 @@ select:disabled{opacity:.45}
 .chq{display:flex;flex-wrap:wrap;gap:6px}.chq button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 12px;font:.85rem system-ui}.chq button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 .nps{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px}.nps button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:8px 0;font:.8rem system-ui}.nps button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 .x{position:absolute;right:6px;top:6px;border:0;background:none;color:var(--mut);font-size:1.2rem;padding:8px}
-.li{display:block;width:100%;text-align:left;margin-bottom:8px}
+.li{display:block;width:100%;text-align:left;margin-bottom:8px}.vr{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px}.vr>button.s{flex:1;border:0;text-align:left}.vc{background:none;border:0;padding:8px 10px;margin:0;display:flex}
 #pmap{height:260px;border:1px solid var(--line);border-radius:8px;margin:10px 0;background:var(--bg);overflow:hidden}
 .mapoff{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;font:.9rem system-ui;color:var(--mut);background:repeating-linear-gradient(0deg,transparent 0 39px,var(--line) 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,var(--line) 39px 40px)}
 .ph img{background:var(--line);cursor:zoom-in}
@@ -735,7 +735,8 @@ const tFind=id=>{for(const e of evs()){const t=e.fiche&&(e.fiche.tirs||[]).find(
 const vDur=d=>{const s=Math.round(d||0);return s?Math.floor(s/60)+":"+String(s%60).padStart(2,"0"):""};
 const vidTile=t=>t.vid?`<button type="button" class="vt on" data-vid="${t.id}" aria-label="Vidéo du tir"><video muted playsinline preload="metadata" data-vk="${t.id}"></video>${PLAY}${t.vid.d?`<small>${vDur(t.vid.d)}</small>`:""}</button>`:`<button type="button" class="vt" data-vid="${t.id}"><b>+</b>Vidéo du tir</button>`;
 async function vSrc(v){if(!v)return"";if(v.u)return IS_APP&&CAPX.convertFileSrc?CAPX.convertFileSrc(v.u):"";if(!v.k)return"";if(PU[v.k])return PU[v.k];try{const b=await DB.get(v.k);return b?(PU[v.k]=URL.createObjectURL(b)):""}catch(e){return""}}
-async function vHyd(){for(const el of document.querySelectorAll("video[data-vk]:not([data-ok])")){el.dataset.ok=1;const t=tFind(el.dataset.vk),u=t&&await vSrc(t.vid),b=el.parentNode,ko=()=>{b.classList.add("ko");b.innerHTML="Vidéo à retrouver"};if(!u){ko();continue}el.onerror=ko;el.src=u+"#t=0.1"}}
+async function vHyd(){for(const el of document.querySelectorAll("video[data-vk]:not([data-ok])")){el.dataset.ok=1;const t=tFind(el.dataset.vk),u=t&&await vSrc(t.vid),b=el.parentNode,ko=()=>{b.classList.add("ko");b.innerHTML="Vidéo à retrouver"};if(!u){ko();continue}el.onerror=()=>el.remove();el.src=u+"#t=0.1"}}
+const CAM='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="2.5" y="6.5" width="13" height="11" rx="2"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/></svg>';
 const vRef=t=>{const b=document.querySelector(`.vt[data-vid="${t.id}"]`);if(b){b.outerHTML=vidTile(t);vHyd()}};
 async function vPick(multi){if(IS_APP){const M=NP("ChasseLogMedia");if(!M)return[];try{const r=await M.pickVideos({multiple:!!multi});return(r.videos||[]).map(x=>({u:x.uri,n:x.name||"",s:x.size||0,lm:x.lm||0,d:x.dur||0}))}catch(e){return[]}}
  return new Promise(res=>{const i=document.createElement("input");i.type="file";i.accept="video/*";i.multiple=!!multi;i.onchange=()=>res([...i.files].map(f=>({f,n:f.name,s:f.size,lm:f.lastModified||0})));i.click()})}
@@ -750,7 +751,7 @@ function vSet(t,x,re){const old=t.vid;t.vid=Object.assign({n:x.n,s:x.s,d:x.d||0,
 async function vFind(){const L=await vPick(true);if(!L.length)return;const T=evs().flatMap(e=>e.fiche?(e.fiche.tirs||[]).filter(t=>t.vid):[]);let n=0;
  for(const x of L){const t=T.find(t=>t.vid.s==x.s&&t.vid.n==x.n)||T.find(t=>t.vid.s&&t.vid.s==x.s);if(!t)continue;const y=await vKeep(x);if(y){vSet(t,y,1);n++}}
  toast(n?`${n} vidéo${n>1?"s":""} retrouvée${n>1?"s":""}.`:"Aucune de ces vidéos ne correspond à tes tirs.")}
-document.addEventListener("click",async e=>{const b=e.target.closest(".vt[data-vid]");if(!b)return;const t=tFind(b.dataset.vid);if(!t)return;
+document.addEventListener("click",async e=>{const b=e.target.closest(".vt[data-vid],.vc[data-vid]");if(!b)return;const t=tFind(b.dataset.vid);if(!t)return;
  if(!t.vid){const[x]=await vPick();const y=x&&await vKeep(x);if(y)vSet(t,y);return}
  const u=await vSrc(t.vid),ad=t.vid.at?new Date(t.vid.at):null;
  const m=modal(`<h2>Vidéo du tir · ${esc(tname(t))}</h2>${u?`<video controls playsinline autoplay src="${u}" style="width:100%;max-height:60vh;background:#000;border-radius:8px"></video>`:""}<p class="mut sans" id="vd-ko" style="${u?"display:none;":""}margin:6px 0">Vidéo introuvable sur ce téléphone${t.vid.n?" ("+esc(t.vid.n)+")":""}.</p>${ad?`<p class="mut sans" style="margin:6px 0 0;font-size:.85rem">Ajoutée le ${ad.toLocaleDateString("fr-BE")} à ${ad.toLocaleTimeString("fr-BE",{hour:"2-digit",minute:"2-digit"})}</p>`:""}<div class="row" style="margin-top:12px"><button class="s" id="vd-r">${u?"Remplacer":"Retrouver mes vidéos"}</button><button class="s" id="vd-x">Retirer</button></div>`,"3");
@@ -2398,7 +2399,7 @@ function rStatsC(){if(!rStats._t||Date.now()-rStats._t>60000){rStats._t=Date.now
  <h2>Par lieu de chasse</h2><div class="card">${bars2(bySec,"pl")}</div>
  <h2>Prélèvements par sortie, par lieu</h2><div class="card">${Object.entries(rat).sort((x,y)=>y[1]-x[1]).map(([k,v])=>`<div class="bar"><em>${esc(k)}</em><div style="width:${v/Math.max(1,...Object.values(rat))*55}%"></div><small>${v}</small></div>`).join("")||'<p class="mut">Pas encore de données.</p>'}</div><div style="height:90px"></div>`;
  $("#bk2").onclick=backTo;centerChip();shotBind(L);
- const drill=(h,top,rows)=>{modal(`<h2 style="display:flex;align-items:center;gap:8px;margin-top:0">${h}</h2>${top}${rows.sort((x,y)=>y.e.date<x.e.date?-1:1).map(r=>`<button class="s li" data-go="${r.e.id}"><b>${dt(r.e.date)}</b> · ${esc(r.e.title)}<br><span class="mut sans">${r.txt}</span></button>`).join("")}`);document.querySelectorAll("#mo [data-go]").forEach(b=>b.onclick=()=>{fe=b.dataset.go;closeM();go("sum")})};
+ const drill=(h,top,rows)=>{modal(`<h2 style="display:flex;align-items:center;gap:8px;margin-top:0">${h}</h2>${top}${rows.sort((x,y)=>y.e.date<x.e.date?-1:1).map(r=>{const g=`<button class="s${r.v&&r.v.length?"":" li"}" data-go="${r.e.id}"><b>${dt(r.e.date)}</b> · ${esc(r.e.title)}<br><span class="mut sans">${r.txt}</span></button>`;return r.v&&r.v.length?`<div class="li vr">${g}${r.v.map(id=>`<button type="button" class="vc" data-vid="${id}" aria-label="Vidéo du tir">${CAM}</button>`).join("")}</div>`:g}).join("")}`);document.querySelectorAll("#mo [data-go]").forEach(b=>b.onclick=()=>{fe=b.dataset.go;closeM();go("sum")})};
  document.querySelectorAll("[data-sf]").forEach(b=>b.onclick=()=>{seasonF=b.dataset.sf;render()});
  document.querySelectorAll("[data-kp]").forEach(b=>b.onclick=()=>{const k=b.dataset.kp;if(k=="j")go("sj");else if(k=="r")go("sr");else{const h=$("#tbc");(h||document.body).scrollIntoView({behavior:"smooth",block:"start"});if(h){h.style.transition="color .3s";h.style.color="var(--acc)";setTimeout(()=>h.style.color="",1400)}}});
  fillRG();
@@ -2406,7 +2407,7 @@ function rStatsC(){if(!rStats._t||Date.now()-rStats._t>60000){rStats._t=Date.now
  document.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{const k=b.dataset.sp,rows=[],ws=[],cs=[];let tot=0;
   L.forEach(e=>{const ts=e.fiche.tirs.filter(t=>tname(t)==k&&t.p);if(!ts.length)return;const q=ts.reduce((x,t)=>x+t.p,0);tot+=q;
    ts.forEach(t=>{(t.w||[]).slice(0,t.p).forEach(v=>{if(v!==""&&v!=null)ws.push(+v)});if(COR(t.sp)&&t.sx=="m")(t.c||[]).slice(0,t.p).forEach(v=>{if(v!==""&&v!=null)cs.push(+v)})});
-   rows.push({e,txt:q+" prélèvement"+(q>1?"s":"")+esc(ts.map(extra).join(""))})});
+   rows.push({e,txt:q+" prélèvement"+(q>1?"s":"")+esc(ts.map(extra).join("")),v:ts.filter(t=>t.vid).map(t=>t.id)})});
   const av=x=>(x.reduce((u,v)=>u+v,0)/x.length).toFixed(1);
   drill(`${sil(k,56)}<span>${esc(k)}</span>`,`<div class="kp" style="margin-bottom:10px"><div class="sc2"><b>${tot}</b><span>prélèvements</span></div><div class="sc2"><b>${rows.length}</b><span>journées</span></div>${ws.length?`<div class="sc2"><b>${av(ws)}</b><span>kg en moyenne</span></div>`:cs.length?`<div class="sc2"><b>${av(cs)}</b><span>cors en moyenne</span></div>`:""}</div>`,rows)});
  document.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>{const k=b.dataset.pl,es=L.filter(e=>place(e)==k);

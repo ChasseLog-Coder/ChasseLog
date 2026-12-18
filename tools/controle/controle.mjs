@@ -58,9 +58,13 @@ await step("Résultat du tir", "document.querySelector('[data-pk]').click()", "#
 await step("Statistiques", "go('stats')", "#app h1");
 await step("Favoris", "favTab='sp';go('fav')", "#app [data-fs]");
 await step("Trophées", "go('tro')", "#app h1");
+await step("Barre d'onglets", "go('cal')", "#tb [data-tb=plus]");
+await step("Mois complet", "calFull=true;render()", "#app .vp .dc u.ev");
+await step("Mois compact", "calFull=false;render()", "#app #ag");
+await step("Onglet Plus", "go('plus')", "#app .pls [data-pm=m-ar]");
 await step("Gestionnaire", "typeof rGm=='function'?go('gm'):0", null);
 await step("Retour au calendrier", "go('cal')", "#app .vp");
 await b.close(); srv.close();
 
 if (err.length) { console.error("Contrôle ÉCHOUÉ :\n- " + err.join("\n- ")); process.exit(1); }
-console.log("Contrôle réussi : syntaxe, noms uniques, calendrier, journée, fiche, BANG, statistiques, favoris, trophées.");
+console.log("Contrôle réussi : syntaxe, noms uniques, calendrier, journée, fiche, BANG, statistiques, favoris, trophées, barre d'onglets, onglet Plus.");

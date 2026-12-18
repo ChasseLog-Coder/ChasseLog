@@ -390,7 +390,7 @@ button.d[data-dg]{min-height:44px;padding:10px 14px}
 .tbb{display:block;width:100%;margin:2px 0 6px;padding:14px 16px;border:2px solid var(--acc);border-radius:8px;background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink);font:800 1.02rem system-ui}
 .swh{text-align:center;font-size:.8rem;margin:18px 0 0;opacity:.8}
 /* Mes favoris */
-.fvt{margin:4px 0 12px}.fvt button{min-height:42px}
+.fvt{margin:4px 0 12px}.fvt button{min-height:42px}.rbg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.rbg button{margin:0}.rbg button.on{border-color:var(--acc);color:var(--acc);font-weight:700;box-shadow:inset 0 0 0 1px var(--acc)}
 .fvg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .fvs{position:relative;border:2px solid var(--line);background:var(--card);border-radius:8px;padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 .8rem/1.2 system-ui;color:var(--mut);text-align:center}
 .fvs img{opacity:.45;filter:grayscale(.7)}.fvs.on img{opacity:1;filter:none}
@@ -509,7 +509,11 @@ const CL={"Cerf élaphe":{m:"mâle",f:"biche",b:"bichette",j:"faon"},"Daim":{m:"
 const XT={"Cerf élaphe":["Cerf mâle","Biche","Bichette","Faon"],"Daim":["Daim – mâle","Daim – femelle","Daim – jeune"],"Chevreuil":["Brocard","Chevrette","Chevrillard"],"Faisan":["Faisan – coq","Faisan – poule"]};
 const COR=sp=>sp=="Cerf élaphe"||sp=="Chevreuil";
 /* rubrique d'un nom de tableau (« Faisan – coq », « Chevrette »…) : grand, petit, gibier d'eau ou autre gibier */
-const spGrp=n=>{for(const[g,a]of Object.entries(G))for(const x of a)if(x==n||(XT[x]||[]).includes(n)||n.startsWith(x+" – "))return g;return"Autre gibier"};
+const RUB=["Grand gibier","Petit gibier","Gibier d'eau","Autre gibier"];
+/* espèces ajoutées par l'utilisateur : S.custom (noms), S.cgrp (nom → rubrique, « Autre gibier » par défaut) */
+const cGrp=n=>RUB.includes((S.cgrp||{})[n])?S.cgrp[n]:"Autre gibier";
+const grpAll=()=>{const o={};Object.entries(G).forEach(([g,a])=>o[g]=[...a]);(S.custom||[]).forEach(n=>{const g=cGrp(n);(o[g]=o[g]||[]).push(n)});return o};
+const spGrp=n=>{if((S.custom||[]).includes(n))return cGrp(n);for(const[g,a]of Object.entries(G))for(const x of a)if(x==n||(XT[x]||[]).includes(n)||n.startsWith(x+" – "))return g;return"Autre gibier"};
 const SXC={"Cerf élaphe":"mfbj"},sxc=sp=>SXC[sp]||"mfj";
 const TN={"Cerf élaphe":{m:"Cerf mâle",f:"Biche",b:"Bichette",j:"Faon"},"Chevreuil":{m:"Brocard",f:"Chevrette",j:"Chevrillard"}};
 const tname=t=>(t.sx&&TN[t.sp]&&TN[t.sp][t.sx])?TN[t.sp][t.sx]:(t.sx&&CL[t.sp]&&CL[t.sp][t.sx])?t.sp+" – "+CL[t.sp][t.sx]:t.sp;
@@ -560,10 +564,16 @@ function favName(p,cb){modal(`<h2 style="margin-top:0">Nom du lieu favori</h2>${
  const ok=()=>{const n=$("#fn-n").value.trim();if(!n)return $("#fn-n").focus();const ex=favByName(n);if(ex&&!confirm("Un favori « "+ex.name+" » existe déjà. Le remplacer par ce lieu ?"))return;S.favs=(S.favs||[]).filter(f=>f!==ex);
   S.favs.push({id:"f"+Date.now(),name:n,lat:p.lat??null,lng:p.lng??null,addr:p.addr||adOf(p)||"",used:Date.now()});save();track("fav_saved",{from:"favoris"});closeM("2");toast("« "+n+" » ajouté à tes lieux favoris.");cb&&cb()};
  $("#fn-ok").onclick=ok;$("#fn-n").onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();ok()}};$("#fn-x").onclick=()=>closeM("2")}
+let fvRb="Autre gibier";
+function spEdit(n){const on=!S.hs.includes(n);modal(`<h2 style="margin-top:0">${esc(n)}</h2><div class="rbg">${RUB.map(g=>`<button class="s${g==cGrp(n)?" on":""}" data-erb="${esc(g)}">${esc(g)}</button>`).join("")}</div>
+ <div class="qsw"><span>Afficher dans mes listes</span><button role="switch" aria-checked="${on}" class="${on?"on":""}" id="se-on"></button></div><button class="s rd" id="se-x" style="width:100%;margin-top:8px">Supprimer l'espèce</button>`);
+ document.querySelectorAll("[data-erb]").forEach(b=>b.onclick=()=>{S.cgrp=S.cgrp||{};S.cgrp[n]=b.dataset.erb;save();closeM();render()});
+ $("#se-on").onclick=()=>{S.hs=S.hs.includes(n)?S.hs.filter(h=>h!=n):[...S.hs,n];save();closeM();render()};
+ $("#se-x").onclick=()=>{if(!confirm("Supprimer l'espèce « "+n+" » de ta liste ?"))return;S.custom=S.custom.filter(c=>c!=n);S.hs=S.hs.filter(h=>h!=n);if(S.cgrp)delete S.cgrp[n];save();closeM();render()}}
 function rFav(){const tabs=[["sp","Mes espèces"],["md","Mes modes"],["pl","Mes lieux"]];let body="";S.cm=S.cm||[];
- if(favTab=="sp"){const grp=Object.assign({},G,S.custom.length?{"Mes espèces":S.custom}:{}),n=Object.values(grp).flat().filter(x=>!S.hs.includes(x)).length;
-  body=`<p class="mut sans">Touche une espèce pour l'afficher ou la masquer dans tes listes d'encodage · <b>${n}</b> affichée${n>1?"s":""}.</p>`+Object.entries(grp).map(([g,a])=>`<h3>${esc(g)}</h3><div class="fvg">${a.map(x=>`<button class="fvs${S.hs.includes(x)?"":" on"}" data-fs="${esc(x)}" aria-pressed="${!S.hs.includes(x)}">${sil(x,64)||'<span class="fvi">🐾</span>'}<span>${esc(x)}</span>${S.custom.includes(x)?`<i data-fsx="${esc(x)}" aria-label="Supprimer ${esc(x)}">✕</i>`:""}</button>`).join("")}</div>`).join("")
-   +`<h3>Ajouter une espèce</h3><div class="row"><input id="fv-ns" placeholder="Nom de l'espèce"><button class="s" id="fv-na" style="flex:0 0 auto">Ajouter</button></div>`}
+ if(favTab=="sp"){const grp=grpAll(),n=Object.values(grp).flat().filter(x=>!S.hs.includes(x)).length;
+  body=`<p class="mut sans">Touche une espèce pour l'afficher ou la masquer dans tes listes d'encodage · <b>${n}</b> affichée${n>1?"s":""}.</p>`+Object.entries(grp).map(([g,a])=>`<h3>${esc(g)}</h3><div class="fvg">${a.map(x=>`<button class="fvs${S.hs.includes(x)?"":" on"}" data-fs="${esc(x)}" aria-pressed="${!S.hs.includes(x)}">${sil(x,64)||'<span class="fvi">🐾</span>'}<span>${esc(x)}</span></button>`).join("")}</div>`).join("")
+   +`<h3>Ajouter une espèce</h3><input id="fv-ns" placeholder="Nom de l'espèce"><div class="rbg">${RUB.map(g=>`<button class="s${g==fvRb?" on":""}" data-frb="${esc(g)}">${esc(g)}</button>`).join("")}</div><button class="s" id="fv-na" style="width:100%">Ajouter</button>`}
  else if(favTab=="md"){const A=allModes(),n=A.filter(m=>!S.hm.includes(m)).length;
   body=`<p class="mut sans">Touche un mode pour l'afficher ou le masquer quand tu crées une journée · <b>${n}</b> affiché${n>1?"s":""}.</p><div class="fvc">${A.map(m=>`<button class="fvm${S.hm.includes(m)?"":" on"}" data-fm="${esc(m)}" aria-pressed="${!S.hm.includes(m)}">${esc(m)}${S.cm.includes(m)?` <i data-fmx="${esc(m)}" aria-label="Supprimer ${esc(m)}">✕</i>`:""}</button>`).join("")}</div>
    <h3>Ajouter un mode de chasse</h3><div class="row"><input id="fv-nm" placeholder="ex. Chasse au chien d'arrêt"><button class="s" id="fv-ma" style="flex:0 0 auto">Ajouter</button></div>`}
@@ -575,9 +585,9 @@ function rFav(){const tabs=[["sp","Mes espèces"],["md","Mes modes"],["pl","Mes 
  $("#app").innerHTML=`${BKB}<h1 style="margin-top:4px;padding-left:48px">Mes favoris</h1><div class="seg fvt">${tabs.map(([k,l])=>`<button data-fvt="${k}" class="${favTab==k?"on":""}">${l}</button>`).join("")}</div>${body}<div style="height:80px"></div>`;
  $("#bk2").onclick=backTo;
  document.querySelectorAll("[data-fvt]").forEach(b=>b.onclick=()=>{favTab=b.dataset.fvt;render()});
- document.querySelectorAll("[data-fs]").forEach(b=>b.onclick=ev=>{const x=ev.target.closest("[data-fsx]");if(x){const n=x.dataset.fsx;if(!confirm("Supprimer l'espèce « "+n+" » de ta liste ?"))return;S.custom=S.custom.filter(c=>c!=n);S.hs=S.hs.filter(h=>h!=n);save();return render()}
-  const n=b.dataset.fs;S.hs=S.hs.includes(n)?S.hs.filter(h=>h!=n):[...S.hs,n];save();b.classList.toggle("on",!S.hs.includes(n));b.setAttribute("aria-pressed",!S.hs.includes(n));const c=$("#app p.mut b");if(c){const k=Object.values(Object.assign({},G,{c:S.custom})).flat().filter(x=>!S.hs.includes(x)).length;c.textContent=k}});
- if($("#fv-na"))$("#fv-na").onclick=()=>{const v=$("#fv-ns").value.trim();if(!v)return;if(!S.custom.includes(v)&&!Object.values(G).flat().includes(v))S.custom.push(v);S.hs=S.hs.filter(h=>h!=v);save();toast("Espèce « "+v+" » ajoutée.");render()};
+ document.querySelectorAll("[data-fs]").forEach(b=>b.onclick=()=>{const n=b.dataset.fs;if(S.custom.includes(n))return spEdit(n);S.hs=S.hs.includes(n)?S.hs.filter(h=>h!=n):[...S.hs,n];save();b.classList.toggle("on",!S.hs.includes(n));b.setAttribute("aria-pressed",!S.hs.includes(n));const c=$("#app p.mut b");if(c){const k=Object.values(Object.assign({},G,{c:S.custom})).flat().filter(x=>!S.hs.includes(x)).length;c.textContent=k}});
+ document.querySelectorAll("[data-frb]").forEach(b=>b.onclick=()=>{fvRb=b.dataset.frb;document.querySelectorAll("[data-frb]").forEach(x=>x.classList.toggle("on",x==b))});
+ if($("#fv-na"))$("#fv-na").onclick=()=>{const v=$("#fv-ns").value.trim();if(!v)return;if(!S.custom.includes(v)&&!Object.values(G).flat().includes(v)){S.custom.push(v);S.cgrp=S.cgrp||{};S.cgrp[v]=fvRb;fvRb="Autre gibier"}S.hs=S.hs.filter(h=>h!=v);save();toast("Espèce « "+v+" » ajoutée.");render()};
  document.querySelectorAll("[data-fm]").forEach(b=>b.onclick=ev=>{const x=ev.target.closest("[data-fmx]");if(x){const n=x.dataset.fmx;if(!confirm("Supprimer le mode « "+n+" » ?"))return;S.cm=S.cm.filter(c=>c!=n);S.hm=S.hm.filter(h=>h!=n);save();return render()}
   const n=b.dataset.fm;S.hm=S.hm.includes(n)?S.hm.filter(h=>h!=n):[...S.hm,n];save();render()});
  if($("#fv-ma"))$("#fv-ma").onclick=()=>{const v=$("#fv-nm").value.trim();if(!v)return;if(!allModes().includes(v))S.cm.push(v);S.hm=S.hm.filter(h=>h!=v);save();toast("Mode « "+v+" » ajouté.");render()};
@@ -596,7 +606,7 @@ const favPlace=f=>({name:f.name,lat:f.lat,lng:f.lng,addr:f.addr||adOf(f)||"",fav
 const link=l=>l&&l.lat!=null?`<a href="https://www.google.com/maps?q=${l.lat},${l.lng}" target="_blank" rel="noopener">ouvrir dans Maps</a>`:"";
 const visTab=()=>{const o={};Object.entries(visSp()).forEach(([g,a])=>{o[g]=a.flatMap(x=>XT[x]||[x])});return o};
 const visM=()=>allModes().filter(m=>!S.hm.includes(m));
-const visSp=()=>{const o={};Object.entries(Object.assign({},G,S.custom.length?{"Mes espèces":S.custom}:{})).forEach(([g,a])=>{const f=a.filter(s=>!S.hs.includes(s));if(f.length)o[g]=f});return o};
+const visSp=()=>{const o={};Object.entries(grpAll()).forEach(([g,a])=>{const f=a.filter(s=>!S.hs.includes(s));if(f.length)o[g]=f});return o};
 function parseCoord(s){const m=String(s).match(/(-?\d+(?:[.,]\d+)?)\s*[,;\s]\s*(-?\d+(?:[.,]\d+)?)/);return m?[+m[1].replace(",","."),+m[2].replace(",",".")]:null}
 function toast(t){document.querySelectorAll(".toast").forEach(x=>x.remove());const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
 function dismiss(m){if(!m||m._d)return;m._d=1;const sh=m.firstElementChild;sh.style.animation="none";sh.style.transition="transform .26s cubic-bezier(.4,0,.6,1)";m.style.transition="background .26s";requestAnimationFrame(()=>{sh.style.transform="translateY(105%)";m.style.background="transparent"});setTimeout(()=>m.remove(),270)}
@@ -1998,7 +2008,7 @@ function commonSp(){const vis=Object.values(visSp()).flat(),cnt={};evs().forEach
  return[...new Set([...used,...def])].slice(0,6)}
 /* journée « Gros » : grand gibier en tête ; « Petit » : petit gibier en tête ; « Mixte » : ordre habituel */
 const gpOrd=(L,e)=>{const g=e&&e.gp;if(g!="g"&&g!="p")return L;const big=([k])=>k=="Grand gibier";return g=="g"?[...L.filter(big),...L.filter(x=>!big(x))]:[...L.filter(x=>!big(x)),...L.filter(big)]};
-const gpOrdC=(L,e)=>{const g=e&&e.gp;if(g!="g"&&g!="p")return L;const big=x=>(G["Grand gibier"]||[]).includes(x);return g=="g"?[...L.filter(big),...L.filter(x=>!big(x))]:[...L.filter(x=>!big(x)),...L.filter(big)]};
+const gpOrdC=(L,e)=>{const g=e&&e.gp;if(g!="g"&&g!="p")return L;const big=x=>spGrp(x)=="Grand gibier";return g=="g"?[...L.filter(big),...L.filter(x=>!big(x))]:[...L.filter(x=>!big(x)),...L.filter(big)]};
 function rPick(){const e=S.ev[fe],qk=pickCtx&&pickCtx.mode=="quick",one=x=>`<button class="pk" data-pk="${esc(x)}">${sil(x,64)||'<span style="font-size:1.8rem;line-height:48px">🎯</span>'}<span>${esc(x)}</span></button>`,tile=x=>!qk&&CLS[x]&&XT[x]?XT[x].map(one).join(""):one(x);
  $("#app").innerHTML=`${BKB}<h1 style="margin-top:4px;padding-left:48px">Quel gibier ?</h1><p class="mut sans" style="margin-top:-6px;padding-left:48px">${e?esc(e.title):""}</p>
  <h2>Les plus courants</h2><div class="pkg">${gpOrdC(commonSp(),e).map(tile).join("")}</div>${gpOrd(Object.entries(visSp()),e).map(([g,a])=>`<h2>${esc(g)}</h2><div class="pkg">${a.map(tile).join("")}</div>`).join("")}<div style="height:40px"></div>`;
@@ -2423,7 +2433,7 @@ $("#m-ex").onclick=()=>{shut();modal(`<h2>Sauvegarder mon carnet</h2><button cla
 $("#m-mg").onclick=()=>{shut();favTab="sp";go("fav")};
 const mgOld=()=>{shut();const ck=(n,h,k)=>`<label class="ck"><input type="checkbox" data-${k}="${esc(n)}" ${S[h].includes(n)?"":"checked"}>${esc(n)}</label>`;
  modal(`<h2>Mes modes de chasse et espèces</h2><p class="mut sans">Décoche ce que tu ne chasses pas : ces choix disparaissent des listes d'encodage.</p><h3>Modes de chasse</h3>${allModes().map(m=>ck(m,"hm","m")).join("")}
- ${Object.entries(Object.assign({},G,S.custom.length?{"Mes espèces":S.custom}:{})).map(([g,a])=>`<h3>${g}</h3>${a.map(s=>ck(s,"hs","s")).join("")}`).join("")}
+ ${Object.entries(grpAll()).map(([g,a])=>`<h3>${g}</h3>${a.map(s=>ck(s,"hs","s")).join("")}`).join("")}
  <h3>Ajouter une espèce</h3><div class="row"><input id="ns" placeholder="Nom de l'espèce"><button class="s" id="na" style="flex:0 0 90px">Ajouter</button></div>`);
  document.querySelectorAll("#mo input[type=checkbox]").forEach(c=>c.onchange=()=>{const h=c.dataset.m!==undefined?"hm":"hs",n=c.dataset.m??c.dataset.s;S[h]=S[h].filter(x=>x!=n);if(!c.checked)S[h].push(n);save()});
  $("#na").onclick=()=>{const v=$("#ns").value.trim();if(v&&!S.custom.includes(v)){S.custom.push(v);save();$("#m-mg").onclick()}}};
@@ -2457,7 +2467,7 @@ async function importBk(t){let d;try{d=normBk(JSON.parse(String(t).replace(/^\uF
   const docs=d.docs;delete d.docs;
   if(empty){const{ev,guns,favs,custom,...rest}=d;Object.assign(S,rest)}
   const ids=new Set((S.guns||[]).map(g=>g.id)),fs=new Set((S.favs||[]).map(f=>f.id));S.guns=(S.guns||[]).concat(d.guns.filter(g=>!ids.has(g.id)));S.favs=(S.favs||[]).concat(d.favs.filter(f=>!fs.has(f.id)));
-  S.custom=(S.custom||[]).concat(d.custom.filter(x=>!(S.custom||[]).includes(x)));
+  S.custom=(S.custom||[]).concat(d.custom.filter(x=>!(S.custom||[]).includes(x)));S.cgrp=Object.assign({},d.cgrp||{},S.cgrp||{});
   add.forEach(e=>S.ev[e.id]=e);S.docs=S.docs||{};
   for(const k of dk){try{const v=docs[k],bl=await(await fetch(v.data)).blob();await DB.put(docKey(k),bl);const{data,...m}=v;S.docs[k]=m}catch(x){}}
   migrate();await migratePhotos();save();closeM();toast(n?pl(n,"journée importée.","journées importées."):"Sauvegarde importée.");

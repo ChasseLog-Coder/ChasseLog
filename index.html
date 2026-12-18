@@ -1308,7 +1308,7 @@ function rGex(){const g=gbr(),J=Object.values(g.jr),cs=season(iso(new Date())),s
   try{const f=new File([c],n,{type:"application/json"});if(!IS_APP&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Données de chasse"});return}}catch(e){if(e&&e.name=="AbortError")return}
   dl(n,"application/json",c);toast("Export prêt.")}}
 /* ---------- Touche de Noël : du 19 au 31 décembre, selon la date du téléphone (version de test : tout décembre). Neige sur les journées et les boutons de l'accueil, flocons, 3 boules. Rien dans S. ---------- */
-const noelOn=()=>{const d=new Date();return d.getMonth()==11&&d.getDate()>=(location.hostname=="raw.githack.com"?1:19)};
+const noelOn=()=>{const d=new Date();return d.getMonth()==11};
 let snSd=7;const snR=()=>{snSd=snSd*16807%2147483647;return snSd/2147483647};
 function snowOn(el,T,nd){if(!el||el.querySelector(".snw2"))return;const w=el.offsetWidth;if(!w)return;const cs=getComputedStyle(el),r=Math.min(w/2,parseFloat(cs.borderTopLeftRadius)||0),rd=r>=w/2-.5,
  y0=x=>x<r?r-Math.sqrt(Math.max(0,r*r-(r-x)**2)):x>w-r?r-Math.sqrt(Math.max(0,r*r-(x-(w-r))**2)):0,lim=rd?w*.3:Math.min(r*.75,T*1.2);let a=0;while(a<w/2&&y0(a)>lim)a+=.5;const b=w-a,N=Math.max(12,Math.round((b-a)/3)),tp=[],bt=[],f=n=>n.toFixed(1);

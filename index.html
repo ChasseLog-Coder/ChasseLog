@@ -417,7 +417,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);tra
 <hr><button class="m" id="m-tour" style="font-weight:700;color:var(--acc)">▶ Découvre l'application</button><button class="m" id="m-st" style="display:none">Statistiques anonymes</button>
 <div style="margin-top:auto"><button id="m-nl" class="m" style="text-align:center;font-weight:600;color:var(--acc);margin-bottom:4px">Être prévenu de la sortie</button><hr><label>Thème</label><div class="seg" id="th"><button data-th="light">Clair</button><button data-th="dark">Sombre</button><button data-th="auto">Auto</button></div><label>Fréquence de synchronisation</label><select id="sy">
 <option value="manual">Manuelle</option><option value="15">Toutes les 15 minutes</option><option value="60">Toutes les heures</option><option value="day">Une fois par jour</option><option value="wifi">Dès que le réseau revient</option></select>
-<button class="m" id="m-sy">Synchroniser maintenant</button><button class="m" id="m-im">Importer un calendrier</button><button class="m" id="m-ex">Exporter mon calendrier</button><button class="m" id="m-bk">Sauvegarde automatique</button><p style="margin:10px 8px 0;font:.75rem system-ui;color:var(--mut)">ChasseLog bêta web · version 2026-10-28b<br>Météo : KNMI Harmonie (2 km) et ECMWF, via Open-Meteo.com</p></div></div></aside>
+<button class="m" id="m-sy">Synchroniser maintenant</button><button class="m" id="m-im">Récupérer mon carnet</button><button class="m" id="m-ex">Sauvegarder mon carnet</button><button class="m" id="m-bk">Sauvegarde automatique</button><p style="margin:10px 8px 0;font:.75rem system-ui;color:var(--mut)">ChasseLog bêta web · version 2026-10-28b<br>Météo : KNMI Harmonie (2 km) et ECMWF, via Open-Meteo.com</p></div></div></aside>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></symbol>
 <symbol id="i-tgt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
@@ -863,7 +863,7 @@ function rGjr(){gjAC();const g=gx(),L=Object.values(g.jr).sort((a,b)=>a.date.loc
 async function gjExport(){const g=gx(),ev={};Object.values(g.jr).forEach(j=>{const id="gx"+j.id;ev[id]={id,date:j.date,title:j.title||"Journée",mode:j.mode||"",time:j.time||"",role:"part",guests:[],host:"",place:{name:j.pl||"",lat:null,lng:null},desc:j.desc||""}});
  const n="chasselog-journees-"+((g.n||"chasse").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"chasse")+".json",c=JSON.stringify({ev});
  try{const f=new File([c],n,{type:"application/json"});if(!IS_APP&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Journées de chasse"});return}}catch(e){if(e&&e.name=="AbortError")return}
- dl(n,"application/json",c);toast("Fichier prêt : tes actionnaires l'ouvrent avec ☰ › Paramètres › Importer un calendrier.")}
+ dl(n,"application/json",c);toast("Fichier prêt : tes actionnaires l'ouvrent avec ☰ › Paramètres › Récupérer mon carnet.")}
 function rGjf(){const g=gx(),j=gjId&&g.jr[gjId]?g.jr[gjId]:{date:iso(new Date()),time:"",title:"",mode:"Battue",pl:"",desc:"",bat:[]},sb=(j.bat||[]).slice(),B=batAll();
  $("#app").innerHTML=`${BKB}<h1 style="margin-top:4px;padding-left:48px">${gjId?"Modifier la journée":"Nouvelle journée"}</h1>
  <label>Titre</label><input id="gf-t" value="${esc(j.title||"")}" placeholder="Battue du Bois Noir">
@@ -1491,7 +1491,7 @@ function nlModal(auto){modal(`<h2 style="margin-top:0">Tu aimes ChasseLog ?</h2>
  d.innerHTML=`<img src="icons/icon-192.png" alt=""><h1>ChasseLog passe en app Android</h1><p>La version web n'est plus disponible sur Android.</p>
 <div class="apk-st"><b>1</b><div><p>Sauvegarde ton carnet</p><button class="s" id="apk-ex">Exporter la sauvegarde complète</button></div></div>
 <div class="apk-st"><b>2</b><div><p>Installe l'app</p><button class="p" id="apk-gp">Ouvrir Google Play</button></div></div>
-<div class="apk-st"><b>3</b><div><p>Ouvre l'app : Menu › Importer un calendrier, puis choisis le fichier <i>chasselog.json</i></p></div></div>
+<div class="apk-st"><b>3</b><div><p>Ouvre l'app : Menu › Récupérer mon carnet, puis choisis le fichier <i>chasselog.json</i></p></div></div>
 <button id="apk-web">Je n'ai pas Google Play</button>`;
  document.body.appendChild(d);document.documentElement.classList.add("in-on");
  $("#apk-ex").onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{dl("chasselog.json","application/json",await exportJSON())}catch(x){alert("L'export a échoué. Réessaie.")}b.disabled=false};
@@ -1856,31 +1856,31 @@ if(IS_APP){const A=NP("App");if(A){try{A.addListener("appUrlOpen",d=>{if(d&&d.ur
 window.addEventListener("hashchange",()=>{const h=location.hash;if(/^#[irx]=/.test(h)){history.replaceState(history.state,"",location.pathname+location.search);ivLink(h)}});
 
 /* ---------- sauvegarde automatique ---------- */
-const BKD=()=>{if(!S.bk)S.bk={on:false,every:14,svc:"gdrive",photos:true,last:0,snooze:0};return S.bk};
+const BKD=()=>{if(!S.bk)S.bk={on:true,every:14,svc:"gdrive",photos:true,last:0,snooze:0};if(!S.bk.v2){S.bk.v2=1;if(!S.bk.last)S.bk.on=true}return S.bk};
 const SVC={gdrive:"Google Drive",onedrive:"OneDrive",dropbox:"Dropbox",icloud:"iCloud Drive",autre:"Autre"};
-async function doBackup(prep){const B=BKD(),json=await(prep||exportJSON(!B.photos)),nm="chasselog-sauvegarde-"+iso(new Date());
+async function doBackup(prep){const B=BKD(),json=await(prep||exportJSON(!B.photos,true)),nm="chasselog-sauvegarde-"+iso(new Date());
  const done=m=>{B.last=Date.now();B.snooze=0;save();toast(m);return true};
  if(IS_APP){const f=new File([json],nm+".json",{type:"application/json"}),kept=await natKeep(f);let sent=false;try{sent=await natShare({files:[f],title:"Sauvegarde ChasseLog",dialogTitle:"Envoyer la sauvegarde (Drive, e-mail…)"})}catch(e){}
   if(!kept&&!sent)return false;return done(sent?"Sauvegarde envoyée"+(kept?" (copie aussi dans Documents › ChasseLog).":"."):"Sauvegarde enregistrée dans Documents › ChasseLog.")}
  for(const f of[new File([json],nm+".json",{type:"application/json"}),new File([json],nm+".txt",{type:"text/plain"})]){
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Sauvegarde ChasseLog"});return done("Sauvegarde envoyée.")}}catch(e){if(e&&e.name=="AbortError")return false}}
  dl(nm+".json","application/json",json);return done("Fichier téléchargé : range-le dans "+SVC[B.svc]+".")}
-function bkSettings(){const B=BKD();let prep=exportJSON(!B.photos);
+function bkSettings(){const B=BKD();let prep=exportJSON(!B.photos,true);
  const draw=()=>{modal(`<h2>Sauvegarde automatique</h2>
  <label class="tg sans"><span>Activer la sauvegarde automatique</span><input type="checkbox" id="bk-on" ${B.on?"checked":""}></label>
  <label>Fréquence</label><div class="seg">${[[7,"7 jours"],[14,"14 jours"],[30,"30 jours"]].map(([v,l])=>`<button data-bf="${v}" class="${B.every==v?"on":""}">${l}</button>`).join("")}</div>
  <label>Vers quel service ?</label><div class="chq">${Object.entries(SVC).map(([k,l])=>`<button data-bs="${k}" class="${B.svc==k?"on":""}">${l}</button>`).join("")}</div>
  <label class="ck sans" style="margin-top:12px"><input type="checkbox" id="bk-ph" ${B.photos?"checked":""}>Inclure les photos (fichier plus lourd)</label>
- <p class="mut sans" style="font-size:.85rem">Dernière sauvegarde : ${B.last?new Date(B.last).toLocaleDateString("fr-BE"):"jamais"}.</p>
+ <p class="mut sans" style="font-size:.85rem">Dernière sauvegarde : ${B.last?new Date(B.last).toLocaleDateString("fr-BE"):"jamais"}. Tes documents sont inclus, les vidéos non.</p>
  <button class="p" id="bk-now" style="width:100%">Sauvegarder maintenant</button>
- <p class="mut sans" style="font-size:.8rem;margin-top:10px">${IS_APP?`ChasseLog te prévient à l'ouverture quand une sauvegarde est due et prépare le fichier : choisis ${SVC[B.svc]=="Autre"?"ton service":SVC[B.svc]} dans le menu de partage. Une copie est aussi gardée dans Documents › ChasseLog sur ton téléphone. Pour restaurer : ☰ › Paramètres › « Importer un calendrier ».`:`Dans la version web, ChasseLog te prévient à l'ouverture quand une sauvegarde est due et prépare le fichier : choisis ${SVC[B.svc]=="Autre"?"ton service":SVC[B.svc]} dans le menu de partage${B.svc=="icloud"?" (sur iPhone : « Enregistrer dans Fichiers », puis iCloud Drive)":""}. Dans la future application Android, elle se fera toute seule. Pour restaurer : ☰ › Paramètres › « Importer un calendrier ».`}</p>`);
+ <p class="mut sans" style="font-size:.8rem;margin-top:10px">${IS_APP?`ChasseLog te prévient à l'ouverture quand une sauvegarde est due et prépare le fichier : choisis ${SVC[B.svc]=="Autre"?"ton service":SVC[B.svc]} dans le menu de partage. Une copie est aussi gardée dans Documents › ChasseLog sur ton téléphone. Pour restaurer : ☰ › Paramètres › « Récupérer mon carnet ».`:`Dans la version web, ChasseLog te prévient à l'ouverture quand une sauvegarde est due et prépare le fichier : choisis ${SVC[B.svc]=="Autre"?"ton service":SVC[B.svc]} dans le menu de partage${B.svc=="icloud"?" (sur iPhone : « Enregistrer dans Fichiers », puis iCloud Drive)":""}. Dans la future application Android, elle se fera toute seule. Pour restaurer : ☰ › Paramètres › « Récupérer mon carnet ».`}</p>`);
   $("#bk-on").onchange=e=>{B.on=e.target.checked;save()};
   document.querySelectorAll("[data-bf]").forEach(b=>b.onclick=()=>{B.every=+b.dataset.bf;save();draw()});
   document.querySelectorAll("[data-bs]").forEach(b=>b.onclick=()=>{B.svc=b.dataset.bs;save();draw()});
-  $("#bk-ph").onchange=e=>{B.photos=e.target.checked;save();prep=exportJSON(!B.photos)};
+  $("#bk-ph").onchange=e=>{B.photos=e.target.checked;save();prep=exportJSON(!B.photos,true)};
   $("#bk-now").onclick=async()=>{if(await doBackup(prep)){closeM();const x=$("#bkb");if(x)x.remove()}}};draw()}
 function bkCheck(){const B=BKD();if(!B.on||$("#bkb")||$("#mdb")||view!="cal")return;if(Date.now()-(B.last||0)<B.every*864e5||Date.now()<(B.snooze||0))return;
- const prep=exportJSON(!B.photos),d=document.createElement("div");d.id="bkb";
+ const prep=exportJSON(!B.photos,true),d=document.createElement("div");d.id="bkb";
  d.style.cssText="position:fixed;left:10px;right:10px;top:calc(64px + var(--safe-area-inset-top,env(safe-area-inset-top,0px)));z-index:45;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;align-items:center;gap:10px;font:600 .9rem system-ui";
  d.innerHTML=`<span style="flex:1">Sauvegarde prévue vers ${SVC[B.svc]}<br><small style="font-weight:400;color:var(--mut)">Dernière : ${B.last?new Date(B.last).toLocaleDateString("fr-BE"):"jamais"}</small></span><button class="p" style="padding:9px 12px">Sauvegarder</button><button aria-label="Plus tard" style="border:0;background:none;color:var(--mut);font-size:1.2rem;padding:4px">✕</button>`;
  document.body.appendChild(d);const[b1,b2]=d.querySelectorAll("button");b1.onclick=async()=>{if(await doBackup(prep))d.remove()};b2.onclick=()=>{B.snooze=Date.now()+864e5;save();d.remove()}}
@@ -2280,7 +2280,7 @@ function rDocs(){S.docs=S.docs||{};const td=iso(new Date()),hc=homeCC();
  ${px.map(k=>{const d=S.docs[k],c=pcc(d.cc);return card(k,d.doc,"",true,c[2]+" "+esc(d.cc=="xx"&&d.ccn?d.ccn:c[1]),false)}).join("")}
  ${DOCS.slice(1).filter(([k])=>S.docs[k]).map(([k,lab,ic,exp])=>card(k,lab,ic,exp)).join("")}
  <button class="addt" id="dd-add">＋ Ajouter un document</button>
- <p class="mut sans" style="font-size:.8rem">Ces documents ne sont envoyés nulle part. Ils ne sont pas inclus dans la sauvegarde automatique ; pour les emporter sur un autre téléphone : ☰ › Paramètres › Exporter mon calendrier › <b>Sauvegarde complète + mes documents</b>. Garde les originaux en lieu sûr.</p><div style="height:60px"></div>
+ <p class="mut sans" style="font-size:.8rem">Ces documents ne sont envoyés nulle part. Ils sont inclus dans la sauvegarde automatique (☰ › Paramètres › Sauvegarde automatique). Garde les originaux en lieu sûr.</p><div style="height:60px"></div>
  <input type="file" id="dfi" accept="image/*,application/pdf" style="display:none">`;
  $("#bk2").onclick=backTo;
  document.querySelectorAll("img[data-dk]").forEach(async i=>{try{const b=await DB.get(docKey(i.dataset.dk));if(b)i.src=URL.createObjectURL(b)}catch(e){}});
@@ -2395,7 +2395,7 @@ function rSet(){const ic=i=>`<svg class="mi" aria-hidden="true"><use href="#i-${
   <div class="sgr">${ic("moon")}<span>Thème</span><div class="seg" id="sg-th">${[["light","Clair"],["dark","Sombre"],["auto","Auto"]].map(([k,l])=>`<button data-th2="${k}" class="${(S.theme||"light")==k?"on":""}">${l}</button>`).join("")}</div></div>
   <label class="sgr shtg" style="margin:0">${ic("bell")}<span>Notifications de rappel</span><input type="checkbox" id="sg-nt" ${S.notif!==false?"checked":""}><i></i></label></div>
  <div class="sgl">Données</div><div class="sgg">
-  ${row("sg-im","dl","Importer un calendrier","")}${row("sg-ex","ul","Exporter mon calendrier","")}${row("sg-iv","msg","Ouvrir un lien d'invitation","")}${location.hostname=="raw.githack.com"?row("sg-up","dl","Mettre à jour la version de test",""):""}${row("sg-bk","save","Sauvegarde automatique","")}</div>
+  ${row("sg-im","dl","Récupérer mon carnet","")}${row("sg-ex","ul","Sauvegarder mon carnet","")}${row("sg-iv","msg","Ouvrir un lien d'invitation","")}${location.hostname=="raw.githack.com"?row("sg-up","dl","Mettre à jour la version de test",""):""}${row("sg-bk","save","Sauvegarde automatique","")}</div>
  <div class="sgl">Confidentialité</div><div class="sgg">${PH_KEY?`<label class="sgr shtg" style="margin:0">${ic("eye")}<span>Statistiques anonymes</span><input type="checkbox" id="sg-st" ${S.stats===true?"checked":""}><i></i></label>`:""}<a class="sgr" href="${PRIV_URL}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${ic("info")}<span>Politique de confidentialité</span><span class="sv"></span></a></div>
  <div class="sgl">Aide</div><div class="sgg">${row("sg-tour","play","Revoir la visite guidée","")}${row("sg-fol","heart","Suivez-nous sur Facebook","")}${row("sg-fb","msg","Donner mon avis","")}${row("sg-sup","cup","Soutenir ChasseLog","")}</div>
  <div class="sgl">À propos</div><div class="sgg"><div class="sgr">${ic("info")}<span>${IS_APP?"ChasseLog pour Android (test)":"ChasseLog bêta web"} · version ${APP_V}<small>Météo : KNMI Harmonie (2 km) et ECMWF, via Open-Meteo.com${IS_APP&&window.__insetsUsed?` · écran ${Math.round(__insetsUsed.t)}/${Math.round(__insetsUsed.b)} (web ${Math.round(__insetsUsed.web.t)}/${Math.round(__insetsUsed.web.b)})`:""}</small></span></div></div><div style="height:70px"></div>`;
@@ -2415,8 +2415,8 @@ const thSet=()=>document.querySelectorAll("#th button").forEach(b=>b.classList.t
 document.querySelectorAll("#th button").forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;save();applyTheme();thSet()});thSet();
 $("#sy").value=S.sync;$("#sy").onchange=e=>{S.sync=e.target.value;save()};
 $("#m-sy").onclick=()=>{shut();toast("La synchronisation en ligne arrive avec les comptes (V2). Tes données sont enregistrées sur cet appareil.")};
-$("#m-im").onclick=()=>{shut();modal(`<h2>Importer un calendrier</h2><p class="mut sans">Choisis un fichier de ton appareil : calendrier Google Agenda (.ics, à décompresser si tu as un .zip) ou sauvegarde du carnet (.json).</p><input type="file" id="imf" ${IS_APP?"":'accept=".ics,.json,.txt,text/calendar,application/json,text/plain"'}>`);$("#imf").onchange=async e=>{try{await importFile(e.target.files[0])}catch(x){alert("L'import a échoué : "+(x&&x.message||x))}}};
-$("#m-ex").onclick=()=>{shut();modal(`<h2>Exporter mon calendrier</h2><button class="p li" id="x-i">Calendrier (.ics)</button><button class="s li" id="x-j">Sauvegarde complète (.json, avec fiches et photos)</button>${S.docs&&Object.keys(S.docs).length?`<button class="s li" id="x-d">Sauvegarde complète + mes documents</button><p class="mut sans" style="font-size:.8rem;margin:4px 0 0">Avec tes documents (permis, assurance…), par exemple pour passer sur un nouveau téléphone. Garde ce fichier pour toi.</p>`:""}`);
+$("#m-im").onclick=()=>{shut();modal(`<h2>Récupérer mon carnet</h2><p class="mut sans">Choisis un fichier de ton appareil : calendrier Google Agenda (.ics, à décompresser si tu as un .zip) ou sauvegarde du carnet (.json).</p><input type="file" id="imf" ${IS_APP?"":'accept=".ics,.json,.txt,text/calendar,application/json,text/plain"'}>`);$("#imf").onchange=async e=>{try{await importFile(e.target.files[0])}catch(x){alert("L'import a échoué : "+(x&&x.message||x))}}};
+$("#m-ex").onclick=()=>{shut();modal(`<h2>Sauvegarder mon carnet</h2><button class="p li" id="x-j">Sauvegarde complète (.json, avec fiches et photos)</button><button class="s li" id="x-i">Calendrier (.ics)</button>${S.docs&&Object.keys(S.docs).length?`<button class="s li" id="x-d">Sauvegarde complète + mes documents</button><p class="mut sans" style="font-size:.8rem;margin:4px 0 0">Avec tes documents (permis, assurance…), par exemple pour passer sur un nouveau téléphone. Garde ce fichier pour toi.</p>`:""}`);
  if($("#x-d"))$("#x-d").onclick=async()=>{dl("chasselog-avec-documents.json","application/json",await exportJSON(false,true));closeM()};
  $("#x-i").onclick=()=>{const v=evs().map(e=>["BEGIN:VEVENT","UID:"+e.id+"@carnet","DTSTART;VALUE=DATE:"+e.date.replace(/-/g,""),"SUMMARY:"+e.title.replace(/[,;]/g," "),"LOCATION:"+(e.place.name||"").replace(/[,;]/g," ")].concat(e.place.lat!=null?["GEO:"+e.place.lat+";"+e.place.lng]:[],["END:VEVENT"]).join("\r\n"));dl("chasselog.ics","text/calendar","BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Carnet de chasse//FR\r\n"+v.join("\r\n")+"\r\nEND:VCALENDAR");closeM()};
  $("#x-j").onclick=async()=>{dl("chasselog.json","application/json",await exportJSON());closeM()}};
@@ -3067,7 +3067,7 @@ if(!IS_APP&&"serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
  let hadCtl=!!navigator.serviceWorker.controller,shown=false,reloading=false;
  const banner=()=>{if(shown)return;shown=true;const d=document.createElement("div");d.id="upd";d.setAttribute("role","alert");
   d.style.cssText="position:fixed;left:10px;right:10px;top:calc(10px + var(--safe-area-inset-top,env(safe-area-inset-top,0px)));z-index:50;background:var(--card);border:1.5px solid var(--acc);color:var(--acc);border-radius:8px;padding:12px 14px;display:flex;align-items:center;gap:12px;font:600 .95rem system-ui";
-  d.innerHTML='<span style="flex:1">Nouvelle version de ChasseLog disponible.</span><button style="border:0;border-radius:8px;background:#2a1c05;color:#fff;font:700 .95rem system-ui;padding:10px 14px">Mettre à jour</button><button aria-label="Plus tard" style="border:0;background:none;color:#2a1c05;font-size:1.3rem;padding:4px 6px">✕</button>';
+  d.innerHTML='<span style="flex:1">Nouvelle version de ChasseLog disponible.<br><small style="font-weight:400">Tes données sont conservées.</small></span><button style="border:0;border-radius:8px;background:#2a1c05;color:#fff;font:700 .95rem system-ui;padding:10px 14px">Mettre à jour</button><button aria-label="Plus tard" style="border:0;background:none;color:#2a1c05;font-size:1.3rem;padding:4px 6px">✕</button>';
   document.body.appendChild(d);d.querySelectorAll("button")[0].onclick=async()=>{d.querySelector("span").textContent="Mise à jour…";reloading=true;try{const r=await navigator.serviceWorker.getRegistration();if(r){await r.update().catch(()=>{});if(r.waiting){r.waiting.postMessage("skip");setTimeout(()=>location.reload(),2500);return}}}catch(e){}location.reload()};d.querySelectorAll("button")[1].onclick=()=>{d.remove();shown=false}};
  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(reloading)return location.reload();if(hadCtl)banner();hadCtl=true});
  addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>{

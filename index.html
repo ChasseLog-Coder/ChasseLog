@@ -84,7 +84,7 @@ body.cal{overflow:hidden;overscroll-behavior:none}body.cal #page{height:100dvh;m
 .wn{font:.62rem system-ui;font-style:normal;color:var(--mut);text-align:center;padding-top:7px}
 .dc{min-width:0;min-height:0;overflow:hidden;padding:3px 1px 0;text-align:center;cursor:pointer}.dc.o{opacity:.4}
 .dn{display:inline-block;min-width:24px;height:24px;border-radius:50%;font:.82rem/24px system-ui}
-.dn.td{background:var(--acc);color:var(--bg)}.dn.sl{}
+.dn.td{background:var(--acc);color:var(--bg)}.dn.sl{box-shadow:0 0 0 2px var(--acc)}
 .dc u{display:block;text-decoration:none;background:none;border:1px solid var(--acc);color:var(--ink);font:.58rem/1.35 system-ui;border-radius:3px;padding:0 2px;margin:2px 1px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dc u.ok,.wk u.ok{background:var(--acc);color:var(--bg)}.dc small{color:var(--mut);font:.58rem system-ui}
 .ysc{flex:1;min-height:0;overflow-y:auto}.pd{padding:0 14px 90px}.pw{padding:0 10px 90px}
@@ -414,7 +414,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);tra
 #tb .t>svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #tb .pl{width:54px;height:54px;border-radius:16px;border:0;background:var(--acc);color:var(--bg);display:flex;align-items:center;justify-content:center;padding:0;margin-bottom:2px}#tb .pl>svg:not(.snw2){width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 #tb .bz{width:80px;display:flex;justify-content:center}#tb #bang{position:relative;left:auto;bottom:auto;transform:none;margin-top:-36px;width:84px;height:84px}#tb #bang:active{transform:scale(.93)}
-body.tbv main#app{padding-bottom:calc(96px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}body.tbv main.full{padding-bottom:0}
+body.tbv main#app{padding-bottom:calc(96px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}body.tbv main#app.full{padding-bottom:0}
 main.full>.tbsp{flex:none;height:calc(70px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}
 body.cal .wks{margin-bottom:0}
 /* mois compact + agenda */
@@ -2561,7 +2561,7 @@ function panel(d){const td=iso(new Date()),y=d.getFullYear(),chip=e=>`<u class="
  const a=on(iso(d));
  return `<div class="ttl">${esc(d.toLocaleDateString("fr-BE",{weekday:"long",day:"numeric",month:"long"}))}</div><div class="pd">`+(a.map(e=>`<div class="card" data-ev="${e.id}" style="cursor:pointer"><b>${esc(e.title)}</b><br><span class="sans mut">${e.nh?"Évènement hors chasse":esc(e.mode||"Type à préciser")+" · "+roleTxt(e)}${e.time?"<br>RDV à "+e.time.replace(":","h"):""}<br>${esc(lieu(e.place))}${e.nh?"":"<br>"+(e.fiche?"Fiche remplie":"Fiche à remplir")}</span></div>`).join("")||'<p class="mut" style="text-align:center">Aucune journée de chasse ce jour.</p>')+"</div>"}
 /* ---------- barre d'onglets (Calendrier, Stats, + ou BANG le jour de chasse, Trophées, Plus) ---------- */
-const TBV={cal:1,stats:1,tro:1,plus:1},TBI={cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',st:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',tro:'<path d="M12 21v-7M12 14c-3 0-5-2-5-5V4M12 14c3 0 5-2 5-5V4M7 7H4V3M17 7h3V3M9 21h6"/>',more:'<path d="M4 6h16M4 12h16M4 18h16"/>'},tbS=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${TBI[k]}</svg>`;
+const TBV={cal:1,stats:1,tro:1,plus:1},TBI={cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',st:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',tro:'<use href="#i-tro"/>',more:'<path d="M4 6h16M4 12h16M4 18h16"/>'},tbS=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${TBI[k]}</svg>`;
 let calFull=false;
 function tabBar(){const x=$("#tb");if(x)x.remove();const on=!!TBV[view];document.body.classList.toggle("tbv",on);if(!on)return;const hu=todayEvs().length,t=(v,k,l)=>`<button class="t${view==v?" on":""}" data-tb="${v}">${tbS(k)}${l}</button>`;
  document.body.insertAdjacentHTML("beforeend",`<nav id="tb">${t("cal","cal","Calendrier")}${t("stats","st","Stats")}<div class="bz">${hu?`<button id="bang" aria-label="Encoder un tir">${BANG}</button>`:`<button class="pl" id="tbp" aria-label="Ajouter une journée de chasse"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>`}</div>${t("tro","tro","Trophées")}${t("plus","more","Plus")}</nav>`);
@@ -2582,17 +2582,21 @@ function agHTML(hu){const td=iso(new Date()),dd=d=>new Date(d+"T12:00"),L=evs().
  const card=(e,tag)=>`<button class="ag" data-ev="${e.id}"><span class="br${e.date>=td?" f":""}"></span><span class="dt"><span>${dd(e.date).toLocaleDateString("fr-BE",{weekday:"short"}).replace(".","")}</span><b>${+e.date.slice(8)}</b></span><span class="w"><b>${esc(tqT(e,e.title))}</b><small>${esc([e.mode,e.time?e.time.replace(":","h"):"",(e.guests||[]).length?"invités : "+e.guests.join(", "):""].filter(Boolean).join(" · "))}</small></span>${tag||""}</button>`;
  let h="";
  if(hu){const e=todayEvs()[0],T=(e.fiche&&e.fiche.tirs)||[],p=todayPoste(),st=e.place&&e.place.lat!=null?sunTimes(td,e.place.lat,e.place.lng):null,hm=d=>d?d.toLocaleTimeString("fr-BE",{hour:"2-digit",minute:"2-digit"}).replace(":","h"):"–";
-  h+=`<div class="hero"><div class="k">Journée en cours</div><h2>${esc(tqT(e,e.title))}</h2><p>${esc([e.mode,e.time?"RDV "+e.time.replace(":","h"):""].filter(Boolean).join(" · "))}</p><div class="kp"><button id="ag-po"><b>${p!=null?esc(p):"–"}</b><span>poste</span></button><button data-ev="${e.id}"><b>${T.length}</b><span>tir${T.length>1?"s":""}</span></button><div><b>${hm(st&&st.set)}</b><span>coucher</span></div></div></div>`;
-  if(T.length)h+=`<div class="lh">Mes tirs</div>`+T.map((t,i)=>`<button class="sh" data-ev="${e.id}"><span class="mut">${T.length-i}</span>${esc(tname(t))}<span class="s${t.r=="p"?"":" m"}">${t.r?RES[t.r][1]:"à compléter"}</span></button>`).join("");
+  h+=`<div class="hero"><div class="k">Journée en cours</div><h2 data-ev="${e.id}" style="cursor:pointer">${esc(tqT(e,e.title))}</h2><p>${esc([e.mode,e.time?"RDV "+e.time.replace(":","h"):""].filter(Boolean).join(" · "))}</p><div class="kp"><button id="ag-po"><b>${p!=null?esc(p):"–"}</b><span>poste</span></button><button data-fi="${e.id}"><b>${T.length}</b><span>tir${T.length>1?"s":""}</span></button><div><b>${hm(st&&st.set)}</b><span>coucher</span></div></div></div>`;
+  if(T.length)h+=`<div class="lh">Mes tirs</div>`+T.map((t,i)=>`<button class="sh" data-fi="${e.id}"><span class="mut">${T.length-i}</span>${esc(tname(t))}<span class="s${t.r=="p"?"":" m"}">${t.r?RES[t.r][1]:"à compléter"}</span></button>`).join("");
   const U=L.filter(x=>x.date>td).slice(0,4);if(U.length)h+=`<div class="lh">À venir</div>`+U.map(x=>card(x)).join("");return h}
  const U=L.filter(x=>x.date>=td).slice(0,6),C=L.filter(x=>x.date<td&&huntEv(x)&&!x.fiche).slice(-3).reverse();
  h+=`<div class="lh">À venir</div>`+(U.map(x=>card(x)).join("")||`<p class="emp">Aucune journée prévue.</p>`);
- if(C.length)h+=`<div class="lh">À compléter</div>`+C.map(x=>card(x,'<span class="tg">Fiche</span>')).join("");return h}
+ if(C.length)h+=`<div class="lh">À compléter</div>`+C.map(x=>card(x,`<span class="tg" data-fi="${x.id}">Fiche</span>`)).join("");return h}
+/* passage mois compact <-> mois complet : la hauteur du mois glisse, l'agenda apparaît en fondu */
+function calTog(f){const v0=$(".vp"),h0=v0?v0.offsetHeight:0;calFull=f;render();const v=$(".vp");if(!v||!h0)return;const h1=v.offsetHeight,ag=$("#ag");
+ v.style.transition="none";v.style.height=h0+"px";v.style.flex="none";if(ag){ag.style.opacity=0}v.offsetHeight;v.style.transition="height .3s cubic-bezier(.2,.8,.2,1)";v.style.height=h1+"px";
+ if(ag){ag.style.transition="opacity .3s .1s";ag.style.opacity=1}setTimeout(()=>{if(v.isConnected&&f){v.style.height="";v.style.flex=""}v.style.transition=""},320)}
 function rCal(){const mo=cv=="month",hu=todayEvs().length,cp=mo&&!calFull;
  const add=()=>openForm(null,cv=="day"?iso(cur):(sel||iso(new Date())));
- $("#app").innerHTML=`<div class="hd">${hu?`<button class="ib" id="hadd" aria-label="Ajouter une journée de chasse">+</button>`:"<span></span>"}<button class="ib tdy" id="tdy" aria-label="Aujourd'hui">${new Date().getDate()}</button></div><div class="vp${mo?" m":""}${cp?" cmp":""}${cp&&hu?" hu":""}"><div class="trk">${[-1,0,1].map(k=>`<div class="pn${mo||cv=="year"?"":" sc"}">${panel(shifted(k))}</div>`).join("")}</div></div>${mo?`<button class="grb" id="grb" aria-label="${cp?"Afficher le mois complet":"Replier le mois"}"><i></i></button>`:""}${cp?`<div id="ag">${agHTML(hu)}</div>`:""}<div class="tbsp"></div>`;
- if(cp){const td=iso(new Date());document.querySelectorAll(".vp.m .dc").forEach(c=>{if(c.querySelector("u.ev")){c.classList.add("hv");if(c.dataset.d>=td)c.classList.add("fu")}if(c.dataset.d==td)c.parentNode.classList.add("cw")});const pn=document.querySelectorAll(".vp.m .pn")[1];if(pn)$(".vp").style.height=pn.offsetHeight+"px";const po=$("#ag-po");if(po)po.onclick=()=>chooseEv(posteModal)}
- if($("#hadd"))$("#hadd").onclick=add;if($("#grb"))$("#grb").onclick=()=>{calFull=!calFull;render()};
+ $("#app").innerHTML=`<div class="hd">${hu?`<button class="ib" id="hadd" aria-label="Ajouter une journée de chasse">+</button>`:"<span></span>"}<button class="ib tdy" id="tdy" aria-label="Aujourd'hui">${new Date().getDate()}</button></div><div class="vp${mo?" m":""}${cp?" cmp":""}${cp&&hu?" hu":""}"><div class="trk">${[-1,0,1].map(k=>`<div class="pn${mo||cv=="year"?"":" sc"}">${panel(shifted(k))}</div>`).join("")}</div></div>${mo?`<button class="grb" id="grb" aria-label="${cp?"Afficher le mois complet":"Replier le mois"}"><i></i></button>`:""}${cp?`<div id="ag">${agHTML(hu)}</div>`:""}<div class="tbsp"${hu?' style="margin-top:32px"':""}></div>`;
+ if(cp){const td=iso(new Date());document.querySelectorAll(".vp.m .dc").forEach(c=>{if(c.querySelector("u.ev")){c.classList.add("hv");if(c.dataset.d>=td)c.classList.add("fu")}if(c.dataset.d==td)c.parentNode.classList.add("cw")});const pn=document.querySelectorAll(".vp.m .pn")[1];if(pn)$(".vp").style.height=pn.offsetHeight+"px";const po=$("#ag-po");if(po)po.onclick=()=>chooseEv(posteModal);document.querySelectorAll("[data-fi]").forEach(b=>b.onclick=ev=>{ev.stopPropagation();openFicheId(b.dataset.fi)})}
+ if($("#hadd"))$("#hadd").onclick=add;if($("#grb"))$("#grb").onclick=()=>calTog(!calFull);
  $("#tdy").onclick=()=>{cur=new Date();sel=iso(cur);render()};
  bindSwipe()}
 function tapDay(ds){const a=on(ds);
@@ -2605,7 +2609,7 @@ function bindSwipe(){const v=$(".vp");if(!v)return;const trk=v.firstElementChild
   if(dir=="h"){dx=mx;trk.style.transform=`translateX(calc(-33.3333% + ${dx}px))`;if(e.cancelable)e.preventDefault()}
   else if(mo){dy=my;const k=Math.min(.05,Math.abs(my)/1800);v.style.transformOrigin=my>0?"top":"bottom";v.style.transform=`scaleY(${1+k})`;if(e.cancelable)e.preventDefault()}},{passive:false});
  const end=()=>{if(x0==null)return;x0=null;v.style.transition="transform .3s cubic-bezier(.2,.8,.2,1)";v.style.transform="";
-  if(dir=="v"&&mo&&Math.abs(dy)>60&&(dy>0)==!calFull){calFull=dy>0;dy=0;render();return}if(dir!="h")return;const W=v.clientWidth,fast=Math.abs(dx)/Math.max(1,Date.now()-t0)>.4&&Math.abs(dx)>30;trk.style.transition="transform .22s ease-out";
+  if(dir=="v"&&mo&&Math.abs(dy)>60&&(dy>0)==!calFull){dy=0;calTog(!calFull);return}if(dir!="h")return;const W=v.clientWidth,fast=Math.abs(dx)/Math.max(1,Date.now()-t0)>.4&&Math.abs(dx)>30;trk.style.transition="transform .22s ease-out";
   if(Math.abs(dx)>W*.25||fast){const k=dx<0?1:-1;trk.style.transform=`translateX(${dx<0?-66.6667:0}%)`;setTimeout(()=>step(k),220)}
   else trk.style.transform="translateX(-33.3333%)"};
  v.addEventListener("touchend",end);v.addEventListener("touchcancel",end)}

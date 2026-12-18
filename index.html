@@ -167,7 +167,6 @@ button.sc2{font:inherit;color:inherit;cursor:pointer}button.sc2:active,button.tl
 .gpsb small{display:block;font-weight:400;color:var(--mut);font-size:.8rem}.gpsb .i{font-size:1.3rem}.gpsb.on{border-color:var(--acc);color:var(--acc);background:#3f5a2b12} .gpsl{display:flex;justify-content:flex-end;margin-top:2px}.gpsl button{border:0;background:none;color:var(--acc);font:600 .82rem system-ui;padding:6px 2px;cursor:pointer}
 .tdet{margin-top:10px}.tdet summary{color:var(--acc);font:600 .88rem system-ui;cursor:pointer;list-style:none;padding:4px 2px}.tdet summary::-webkit-details-marker{display:none}
 .addt{display:block;width:100%;border:1.5px solid var(--acc);background:none;color:var(--acc);border-radius:8px;padding:11px;font:700 .95rem system-ui;margin-top:4px}
-.munq{background:var(--acc)14;border:1px solid var(--acc);border-radius:8px;padding:10px 12px;margin-top:12px;font-family:system-ui}
 .shst{display:flex;gap:6px;margin-bottom:10px}.shst button{flex:1;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 2px;font:600 .82rem system-ui}.shst button.on{border-color:var(--acc);background:var(--acc)1f}.shst button.off{opacity:.55;border-style:solid}.shst button small{display:block;font-weight:400;font-size:.8rem;color:var(--mut)}
 .shpv{background:#152411;border-radius:8px;min-height:120px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;overflow:hidden}.shpv img{display:block;max-width:100%;max-height:44vh;object-fit:contain}
 .shtg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font:500 .92rem system-ui;cursor:pointer}.shtg small{display:block;color:var(--mut);font-size:.8rem}
@@ -2849,20 +2848,7 @@ const munSum=(f,u)=>(f.tirs||[]).filter(t=>t.r&&t.u==u).reduce((x,t)=>x+(+t.n||0
 const munBase=f=>munSum(f,"b")+"|"+munSum(f,"c");
 function prepSave(){sync();if(fd.tirs.some(t=>!t.r)){const t=fd.tirs.find(x=>!x.r);t.ok=false;render();toast("Choisis le résultat de chaque tir (ou retire-le).");return false}
  fd.tirs.forEach(t=>{t.ok=true;tfix(t)});if(fd.mun&&fd.mun._s!=munBase(fd)){delete fd.mun;delete fd.munOk}syncTab(fd);detOpen.clear();return true}
-const munDue=close=>{const e=S.ev[fe],td=iso(new Date());return fd.tirs.some(t=>t.r)&&!fd.munOk&&(close||e.date<td||(e.date==td&&new Date().getHours()>=16))};
-/* fin de journée : vérifier / confirmer le nombre de munitions tirées */
-function munAsk(next){const e=S.ev[fe],T=fd.tirs.filter(t=>t.r),us=["b","c","f"].filter(u=>T.some(t=>t.u==u)),M={};us.forEach(u=>M[u]=fd.mun&&fd.mun[u]!=null?fd.mun[u]:munSum(fd,u));
- const A=agg([{fiche:Object.assign({},fd,{mun:null})}]);
- const draw=()=>{const tot=us.reduce((x,u)=>x+M[u],0),uu=us.length==1?us[0]:"";
-  modal(`<h2 style="margin-top:0">Fin de journée</h2><p class="mut sans" style="margin-top:-4px">${esc(e.title)} · ${fmt(e.date)}</p>${sumBand(A)}
-  <h3 style="margin:14px 0 6px">Mes animaux</h3><div>${T.map(t=>tLine(t,false)).join("")}</div>
-  <div class="munq"><b>Combien de munitions as-tu tirées ?</b>${us.map(u=>`<div class="st2"><div class="lab" style="display:flex;align-items:center;gap:8px"><span style="display:inline-block;width:62px">${gunIc(12,u=="c"?"fusil":u=="f"?"arc":"carabine")}</span>${UL[u]}</div><div class="stp"><button data-mc="${u}:-1" aria-label="Moins">−</button><b>${M[u]}</b><button data-mc="${u}:1" aria-label="Plus">+</button></div></div>`).join("")}
-  <p class="mut sans" style="margin:6px 0 0;font-size:.85rem">${A.p&&tot?"→ "+effTxt(tot,A.p,uu)+" prélevée":"Encodé tir par tir : "+us.map(u=>munSum(fd,u)+" "+UW(u,munSum(fd,u))).join(" · ")}</p></div>
-  <div class="row" style="margin-top:12px"><button class="s" id="mu-l">Plus tard</button><button class="p" id="mu-ok">Confirmer</button></div>`,"2");
-  document.querySelectorAll("[data-mc]").forEach(b=>b.onclick=()=>{const[u,d]=b.dataset.mc.split(":");M[u]=Math.max(0,M[u]+ +d);draw()});
-  $("#mu-l").onclick=()=>{closeM("2");next()};
-  $("#mu-ok").onclick=()=>{fd.mun=Object.assign({_s:munBase(fd)},M);fd.munOk=true;track("ammo_confirmed");closeM("2");next()}};draw()}
-function saveFiche(){if(!prepSave())return;const go2=()=>{S.ev[fe].fiche=fd;if(save()){track("fiche_saved",{shots:fd.tirs.length,tab:!!fd.tab,photos:fd.photos.length});go("sum");gc();woundSync(true);rvAsk()}};if(munDue(false))munAsk(go2);else go2()}
+function saveFiche(){if(!prepSave())return;const go2=()=>{S.ev[fe].fiche=fd;if(save()){track("fiche_saved",{shots:fd.tirs.length,tab:!!fd.tab,photos:fd.photos.length});go("sum");gc();woundSync(true);rvAsk()}};go2()}
 const canClose=e=>e&&!e.nh&&e.role!="trq"&&!e.closed&&e.date==iso(new Date());
 function backFiche(){if(quickTid){modal(`<h2>Abandonner ce tir ?</h2><p class="sans">Il n'a pas encore été enregistré.</p><div class="row"><button class="s" id="q-k">Continuer</button><button class="p" id="q-a" style="background:var(--acc2)">Abandonner</button></div>`);$("#q-k").onclick=()=>closeM();$("#q-a").onclick=()=>{closeM();quickTid=null;bgStop();go("cal")};return}
  sync();const to=S.ev[fe].fiche?"sum":"cal";if(fkey()==fdClean)return go(to);

@@ -10,9 +10,9 @@
 <link rel="stylesheet" href="lib/leaflet/leaflet.css">
 <script src="lib/leaflet/leaflet.js"></script>
 <style>
-:root{--bg:#f1efe6;--card:#fbfaf5;--ink:#26301f;--mut:#646b58;--acc:#3f5a2b;--acc2:#a4452c;--line:#d9d6c5;--red:#d32f2f;--dw:min(82vw,300px);box-sizing:border-box;padding-top:var(--safe-area-inset-top,env(safe-area-inset-top,0px));padding-bottom:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171b14;--card:#20261b;--ink:#e8ead9;--mut:#9aa28a;--acc:#8fb56a;--acc2:#e08a6b;--line:#333b2b;--red:#ff7b72}}
-:root[data-theme="dark"]{--bg:#171b14;--card:#20261b;--ink:#e8ead9;--mut:#9aa28a;--acc:#8fb56a;--acc2:#e08a6b;--line:#333b2b;--red:#ff7b72}
+:root{--bg:#f1efe6;--card:#fbfaf5;--ink:#26301f;--mut:#646b58;--acc:#3f5a2b;--acc2:#a4452c;--line:#d9d6c5;--red:#d32f2f;--rp:#3f5a2b;--rm:#c62828;--rb:#b3620f;--ron:#fff;--dw:min(82vw,300px);box-sizing:border-box;padding-top:var(--safe-area-inset-top,env(safe-area-inset-top,0px));padding-bottom:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171b14;--card:#20261b;--ink:#e8ead9;--mut:#9aa28a;--acc:#8fb56a;--acc2:#e08a6b;--line:#333b2b;--red:#ff7b72;--rp:#8fb56a;--rm:#ff7b72;--rb:#f0a34a;--ron:#171b14}}
+:root[data-theme="dark"]{--bg:#171b14;--card:#20261b;--ink:#e8ead9;--mut:#9aa28a;--acc:#8fb56a;--acc2:#e08a6b;--line:#333b2b;--red:#ff7b72;--rp:#8fb56a;--rm:#ff7b72;--rb:#f0a34a;--ron:#171b14}
 *{box-sizing:border-box}html{scroll-padding-top:var(--safe-area-inset-top,env(safe-area-inset-top,0px))}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
 body.dr{overflow:hidden;overscroll-behavior:none}
@@ -153,8 +153,8 @@ button.sc2{font:inherit;color:inherit;cursor:pointer}button.sc2:active,button.tl
 .seg2 button.on{background:var(--card);color:var(--ink);font-weight:700}
 .rh{font:700 .95rem system-ui;margin:14px 2px 8px}
 .rt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}.rt button{border:2px solid var(--line);border-radius:8px;padding:10px 2px 8px;background:var(--card);color:var(--ink);font:700 .85rem system-ui;line-height:1.15}
-.rt button span{display:block;font-size:1.6rem;margin-bottom:4px}.rt button small{display:block;font-weight:500;font-size:.8rem;color:var(--mut)}
-.rt .r-p.on{border-color:var(--acc);background:#3f5a2b1a;color:var(--acc)}.rt .r-m.on{border-color:var(--acc2);background:#a4452c18;color:var(--acc2)}.rt .r-b.on{border-color:#e8a032;background:#e8a03222;color:#8a5a08}
+.rt button span{display:flex;justify-content:center;margin-bottom:4px}.rt button svg{width:30px;height:30px}.rt .r-p span{color:var(--rp)}.rt .r-m span{color:var(--rm)}.rt .r-b span{color:var(--rb)}.rt .on span{color:inherit}.rt button small{display:block;font-weight:500;font-size:.8rem;color:var(--mut)}
+.rt .r-p.on{border-color:var(--rp);background:var(--rp);color:var(--ron)}.rt .r-m.on{border-color:var(--rm);background:var(--rm);color:var(--ron)}.rt .r-b.on{border-color:var(--rb);background:var(--rb);color:var(--ron)}
 .cnt2{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 10px;margin-top:10px}
 .st2{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.st2:first-child{border-top:0}.st2 .lab{font:600 .95rem system-ui}
 .stp{display:flex;align-items:center;gap:8px}.stp button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.3rem;padding:0}.stp b{min-width:26px;text-align:center;font-size:1.35rem}
@@ -2782,6 +2782,8 @@ function backFiche(){if(quickTid){modal(`<h2>Abandonner ce tir ?</h2><p class="s
  modal(`<h2>Enregistrer la saisie ?</h2><p class="sans">Tu as modifié cette fiche sans l'enregistrer.</p><div class="row"><button class="s" id="q-n">Annuler</button><button class="p" id="q-y">Enregistrer</button></div><p class="mut sans">« Annuler » quitte la fiche sans enregistrer ta saisie.</p>`);
  $("#q-y").onclick=()=>{closeM();saveFiche()};$("#q-n").onclick=()=>{closeM();go(to)}}
 const SXO=sp=>CLS[sp]?CLS[sp].map((l,i)=>[sxc(sp)[i],l]):CL[sp]?Object.entries(CL[sp]).map(([c,l])=>[c,l[0].toUpperCase()+l.slice(1)]):null;
+/* icônes du résultat du tir (Prélevé, Manqué, Blessé), trait 2,4 */
+const RIC=Object.fromEntries(Object.entries({p:'<circle cx="12" cy="12" r="7"/><path d="M12 1.8v3.2M12 19v3.2M1.8 12H5M19 12h3.2"/><path d="M9 12.2l2.2 2.2 4-4.3"/>',m:'<circle cx="12" cy="12" r="9"/><path d="M8.8 8.8l6.4 6.4M15.2 8.8l-6.4 6.4"/>',b:'<path d="M12 2.6C9.5 5.6 5.2 10.6 5.2 14.8a6.8 6.8 0 0 0 13.6 0c0-4.2-4.3-9.2-6.8-12.2z"/><path d="M10.1 12.1a1.9 1.9 0 1 1 2.8 1.7c-.6.3-.9.8-.9 1.4"/><circle cx="12" cy="18" r="1.1" fill="currentColor" stroke="none"/>'}).map(([k,v])=>[k,`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${v}</svg>`]));
 const RES={p:["cg","Prélevé"],m:["cr","Manqué"],b:["cb","Blessé ?"]};
 const effTxt=(n,p,u)=>p&&n?(Math.round(n/p*10)/10).toString().replace(".",",")+" "+(u=="b"?"balle":u=="c"?"cartouche":u=="f"?"flèche":"munition")+(n/p>=2?"s":"")+" par pièce":"";
 const tMiss=t=>{const m=[];if(t.p&&CLS[t.sp]&&!t.sx)m.push("à préciser");const k=needK(t);if(t.p&&k){const a=(t[k]||[]).slice(0,t.p);if(a.length<t.p||a.some(v=>v===""||v==null))m.push(k=="w"?"poids à compléter":"cors à compléter")}return m};
@@ -2811,7 +2813,7 @@ function rFiche(){const e=S.ev[fe],nt=fd.tab?Object.values(fd.tab).reduce((a,b)=
   <div class="hd2">${sil(nm,60)}<div style="flex:1;min-width:0"><b class="tt">${esc(t.sp)}</b><div class="mut" style="font-size:.85rem">${esc(e.title)}${t.poste!=null?" · poste n° "+esc(t.poste):""}</div></div>${qk?"":`<button class="d" data-x="${t.id}" style="flex:0 0 auto">Retirer</button>`}</div>
   ${so?`<div class="sxl">Précise (facultatif)</div><div class="seg2">${so.map(([c,l])=>`<button data-sx="${t.id}:${c}" class="${t.sx==c?"on":""}">${esc(l)}</button>`).join("")}</div>`:""}
   <div class="rh">Résultat du tir</div>
-  <div class="rt">${[["p","✅","Prélevé"],["m","❌","Manqué"],["b","🩸","Blessé"]].map(([r,i,l])=>`<button data-r="${t.id}:${r}" class="r-${r}${t.r==r?" on":""}"><span>${i}</span>${l}</button>`).join("")}</div>
+  <div class="rt">${[["p","Prélevé"],["m","Manqué"],["b","Blessé"]].map(([r,l])=>`<button data-r="${t.id}:${r}" class="r-${r}${t.r==r?" on":""}"><span>${RIC[r]}</span>${l}</button>`).join("")}</div>
   ${t.r?`<div class="cnt2">${t.r!="m"?stp(t,t.r=="p"?"Animaux prélevés":"Animaux concernés","k",t.k):""}${stp(t,U+" tirées","n",t.n,hasArc()?`<span class="useg">${["b","c","f"].map(u=>`<button data-uu="${t.id}:${u}" class="${t.u==u?"on":""}">${UL[u]}</button>`).join("")}</span>`:`<button class="lnk" data-u="${t.id}">⇄ ${t.u=="b"?"cartouches":"balles"}</button>`)}</div>${t.u=="f"?flPick(t):""}`:'<p class="mut" style="margin:10px 2px 0;font-size:.88rem">Choisis le résultat : tu pourras ensuite indiquer le nombre d\'animaux et de munitions.</p>'}
   <div class="gpsw"><button class="gpsb${t.loc?" on":""}" data-gps="${t.id}"><span class="i"></span><span>${gpsLab(t)}</span></button>${qk?"":`<div class="gpsl"><button type="button" data-l="${t.id}">${t.loc?"Ajuster sur la carte":"ou choisir sur la carte"}</button></div>`}</div>
   <details class="tdet" data-dt="${t.id}"${op?" open":""}><summary>＋ ${t.r=="p"?(troOk(t)?((qk?"":aFk(t)=="w"?"Poids vidé, ":"Cors, ")+(t.sp=="Sanglier"?"sexe, ":"")+(qk?"arme":t.p>1?"photos, trophées, arme":"photo, trophée, arme")).replace(/^./,c=>c.toUpperCase()):qk?"Arme":(needK(t)?(needK(t)=="w"?"Poids, ":"Cors, "):"")+"photo, arme"):"Arme"}</summary>

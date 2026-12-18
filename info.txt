@@ -1,0 +1,5 @@
+resultat=ok
+version=2026-12-18a
+build=23
+commit=08cd6f72726e1736668b6ee678036f4af3f1ebae
+date=2026-12-18T21:30:41Z

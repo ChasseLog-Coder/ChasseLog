@@ -1869,7 +1869,7 @@ if(IS_APP){const A=NP("App");if(A){try{A.addListener("appUrlOpen",d=>{if(d&&d.ur
 window.addEventListener("hashchange",()=>{const h=location.hash;if(/^#[irx]=/.test(h)){history.replaceState(history.state,"",location.pathname+location.search);ivLink(h)}});
 
 /* ---------- sauvegarde automatique ---------- */
-const BKD=()=>{if(!S.bk)S.bk={on:true,every:14,svc:"gdrive",photos:true,last:0,snooze:0};if(!S.bk.v2){S.bk.v2=1;if(!S.bk.last)S.bk.on=true}return S.bk};
+const BKD=()=>{if(!S.bk)S.bk={on:true,every:14,svc:"gdrive",photos:true,last:0,snooze:Date.now()+7*864e5,v2:1};if(!S.bk.v2){S.bk.v2=1;if(!S.bk.last)S.bk.on=true}return S.bk};
 const SVC={gdrive:"Google Drive",onedrive:"OneDrive",dropbox:"Dropbox",icloud:"iCloud Drive",autre:"Autre"};
 async function doBackup(prep){const B=BKD(),json=await(prep||exportJSON(!B.photos,true)),nm="chasselog-sauvegarde-"+iso(new Date());
  const done=m=>{B.last=Date.now();B.snooze=0;save();toast(m);return true};
@@ -2021,7 +2021,7 @@ function rPick(){const e=S.ev[fe],qk=pickCtx&&pickCtx.mode=="quick",one=x=>`<but
 function posteModal(id){const e=S.ev[id];e.postes=e.postes||[];
  const draw=()=>{modal(`<h2>Numéro de poste</h2><p class="mut sans" style="margin-top:-4px">${esc(e.title)}</p>
  ${e.postes.length?`<div class="sans" style="margin-bottom:8px">${e.postes.map((x,i)=>`<span class="chip">N° ${esc(x.n)} <small class="mut">${esc(x.h||"")}</small><button data-px="${i}" aria-label="Retirer">✕</button></span>`).join("")}</div>`:""}
- <label>${e.date==iso(new Date())?"Nouveau numéro de poste ce jour":"Numéro de poste"}</label><div class="row"><input id="ps-n" inputmode="numeric" placeholder="ex. 7"><button class="p" id="ps-ok" style="flex:0 0 auto">Ajouter</button></div><p class="mut sans" style="font-size:.8rem">Les tirs encodés ensuite sont rattachés à ce poste.</p>`);
+ <label>${e.date==iso(new Date())?"Nouveau numéro de poste ce jour":"Numéro de poste"}</label><div class="row"><input id="ps-n" inputmode="numeric" placeholder="ex. 7"><button class="p" id="ps-ok" style="flex:0 0 auto">Ajouter</button></div>${e.date==iso(new Date())?'<p class="mut sans" style="font-size:.8rem">Les tirs encodés ensuite sont rattachés à ce poste.</p>':""}`);
   $("#ps-ok").onclick=()=>{const v=$("#ps-n").value.trim();if(!v)return;e.postes.push({n:v,ts:Date.now(),h:e.date==iso(new Date())?new Date().toLocaleTimeString("fr-BE",{hour:"2-digit",minute:"2-digit"}):""});if(e.postes.length==1)(view=="fiche"&&fe==id?fd.tirs:(e.fiche||{}).tirs||[]).forEach(t=>{if(t.poste==null)t.poste=v});save();toast("Poste n° "+v+" enregistré.");closeM();if(view=="cal"||view=="fiche")render()};
   $("#ps-n").onkeydown=ev=>{if(ev.key=="Enter")$("#ps-ok").click()};
   document.querySelectorAll("[data-px]").forEach(b=>b.onclick=()=>{e.postes.splice(+b.dataset.px,1);save();draw();if(view=="cal"||view=="fiche")render()})};draw()}

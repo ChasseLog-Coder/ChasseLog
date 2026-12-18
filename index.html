@@ -408,11 +408,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);tra
 .nbl div{position:absolute;top:0;display:flex;flex-direction:column;align-items:center}.nbl i{width:1px;background:#8d8a7a}.nbl svg{display:block;margin-top:-2px;filter:drop-shadow(0 1px 1px #0003)}
 .dc u.ev.sn{padding-top:5px}
 /* barre d'onglets (déc. 2026) */
-#tb{touch-action:none;position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;align-items:flex-end;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));font-family:system-ui,sans-serif}
-#tb .t{display:flex;flex-direction:column;align-items:center;gap:3px;width:66px;background:none;border:0;padding:4px 0;font:500 .8rem system-ui;color:var(--mut)}#tb .t.on{color:var(--acc);font-weight:700}
-#tb .t>svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#tb .pl{width:54px;height:54px;border-radius:16px;border:0;background:var(--acc);color:var(--bg);display:flex;align-items:center;justify-content:center;padding:0;margin-bottom:2px}#tb .pl>svg:not(.snw2){width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-#tb .bz{width:80px;display:flex;justify-content:center}#tb #bang{position:relative;left:auto;bottom:auto;transform:none;margin-top:-36px;width:84px;height:84px}#tb #bang:active{transform:scale(.93)}
+#tbar{touch-action:none;position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;align-items:flex-end;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));font-family:system-ui,sans-serif}
+#tbar .t{display:flex;flex-direction:column;align-items:center;gap:3px;width:66px;background:none;border:0;padding:4px 0;font:500 .8rem system-ui;color:var(--mut)}#tbar .t.on{color:var(--acc);font-weight:700}
+#tbar .t>svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tbar .pl{width:54px;height:54px;border-radius:16px;border:0;background:var(--acc);color:var(--bg);display:flex;align-items:center;justify-content:center;padding:0;margin-bottom:2px}#tbar .pl>svg:not(.snw2){width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+#tbar .bz{width:80px;display:flex;justify-content:center}#tbar #bang{position:relative;left:auto;bottom:auto;transform:none;margin-top:-36px;width:84px;height:84px}#tbar #bang:active{transform:scale(.93)}
 body.tbv main#app{padding-bottom:calc(96px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}body.tbv main#app.full{padding-bottom:0}
 main.full>.tbsp{flex:none;height:calc(70px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}
 body.cal .wks{margin-bottom:0}
@@ -433,7 +433,7 @@ body.cal .wks{margin-bottom:0}
 #ag .hero .k{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;opacity:.85}#ag .hero h2{margin:3px 0 1px;font-size:1.3rem;color:inherit}#ag .hero p{margin:0;opacity:.9;font-size:.9rem}
 #ag .kp{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}#ag .kp>*{background:#ffffff1f;border:0;border-radius:12px;padding:8px;text-align:center;color:inherit;font:inherit}#ag .kp b{display:block;font-size:1.15rem}#ag .kp span{font-size:.8rem;opacity:.9}
 #ag .sh{display:flex;align-items:center;gap:10px;width:100%;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:.95rem system-ui;text-align:left}#ag .sh .s{margin-left:auto;font-size:.8rem;border:1px solid var(--acc);color:var(--acc);border-radius:8px;padding:2px 8px}#ag .sh .s.m{border-color:var(--line);color:var(--mut)}
-#ag.hu{flex:none;max-height:62%;padding-top:0}.vp.m.hu .dc.hv:after{top:auto;bottom:3px}
+#ag.hu{flex:0 1 auto;padding-top:0}.vp.m.hu{min-height:300px}.vp.m.hu .dc.hv:after{top:auto;bottom:3px}
 #ag .emp{color:var(--mut);font-size:.9rem;margin:4px 2px}
 /* onglet Plus */
 .pls .top{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 0}.pls .top h1{margin:0}
@@ -2563,8 +2563,8 @@ function panel(d){const td=iso(new Date()),y=d.getFullYear(),chip=e=>`<u class="
 /* ---------- barre d'onglets (Calendrier, Stats, + ou BANG le jour de chasse, Trophées, Plus) ---------- */
 const TBV={cal:1,stats:1,tro:1,plus:1},TBI={cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',st:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',tro:'<use href="#i-tro"/>',ag:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h10M7 17h6"/>',more:'<path d="M4 6h16M4 12h16M4 18h16"/>'},tbS=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${TBI[k]}</svg>`;
 let calFull=false;
-function tabBar(){const x=$("#tb");if(x)x.remove();const on=!!TBV[view];document.body.classList.toggle("tbv",on);if(!on)return;const hu=todayEvs().length,cf=view=="cal"&&cv=="month"&&calFull,t=(v,k,l)=>`<button class="t${view==v?" on":""}" data-tb="${v}">${tbS(k)}${l}</button>`;
- document.body.insertAdjacentHTML("beforeend",`<nav id="tb">${cf?t("cal","ag",hu?"Journée":"Agenda"):t("cal","cal","Calendrier")}${t("stats","st","Stats")}<div class="bz">${hu?`<button id="bang" aria-label="Encoder un tir">${BANG}</button>`:`<button class="pl" id="tbp" aria-label="Ajouter une journée de chasse"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>`}</div>${t("tro","tro","Trophées")}${t("plus","more","Plus")}</nav>`);
+function tabBar(){const x=$("#tbar");if(x)x.remove();const on=!!TBV[view];document.body.classList.toggle("tbv",on);if(!on)return;const hu=todayEvs().length,cf=view=="cal"&&cv=="month"&&calFull,t=(v,k,l)=>`<button class="t${view==v?" on":""}" data-tb="${v}">${tbS(k)}${l}</button>`;
+ document.body.insertAdjacentHTML("beforeend",`<nav id="tbar">${cf?t("cal","ag",hu?"Journée":"Agenda"):t("cal","cal","Calendrier")}${t("stats","st","Stats")}<div class="bz">${hu?`<button id="bang" aria-label="Encoder un tir">${BANG}</button>`:`<button class="pl" id="tbp" aria-label="Ajouter une journée de chasse"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>`}</div>${t("tro","tro","Trophées")}${t("plus","more","Plus")}</nav>`);
  document.querySelectorAll("[data-tb]").forEach(b=>b.onclick=()=>{const v=b.dataset.tb;if(v=="tro")track("trophies_viewed",{n:troAll().length});if(v==view&&v=="cal"){cur=new Date();sel=iso(cur);if(cv=="month")return calTog(!calFull)}go(v)});
  if($("#bang"))$("#bang").onclick=()=>chooseEv(quickShot);if($("#tbp"))$("#tbp").onclick=()=>openForm(null,view=="cal"&&cv=="day"?iso(cur):(view=="cal"&&sel||iso(new Date())))}
 function rPlus(){const B=BKD(),dj=B.last?Math.floor((Date.now()-B.last)/864e5):null,it=(id,u,l,r)=>`<button data-pm="${id}"><svg class="mi" aria-hidden="true"><use href="#i-${u}"/></svg>${l}${r?`<span class="r">${r}</span>`:""}</button>`;

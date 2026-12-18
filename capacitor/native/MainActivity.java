@@ -1,5 +1,6 @@
 package __PKG__;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.webkit.WebView;
@@ -16,6 +17,13 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ChasseLogMediaPlugin.class);
         registerPlugin(ChasseLogWidgetPlugin.class);
         registerPlugin(ChasseLogReviewPlugin.class);
+        // Relance depuis les applis récentes ou après un arrêt d'Android : l'intent d'origine (jour du widget,
+        // lien d'invitation) est redonné tel quel. On l'efface pour que la page ne rouvre pas la même journée.
+        Intent it = getIntent();
+        if (it != null && it.getData() != null && (savedInstanceState != null || (it.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0)) {
+            it.setData(null);
+            it.setAction(Intent.ACTION_MAIN);
+        }
         super.onCreate(savedInstanceState);
         // après super.onCreate : le thème de l'app est alors en place (sinon Android affiche une barre de titre)
         EdgeToEdge.enable(this);

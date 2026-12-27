@@ -773,10 +773,10 @@ async function cadGet(bb){const p=new URLSearchParams({where:"1=1",geometry:[bb.
  (j.features||[]).forEach(f=>{const pr=f.properties||{},k=pr.CAPAKEY||pr.capakey;if(!k||CAD[k])return;const g=cadG(f.geometry);if(g.length)CAD[k]={c:pr.NOM_COMMUNE||"",g,a:Math.round(cadA(g))}});return(j.features||[]).length}
 /* numéro de parcelle lu dans la clé cadastrale (CAPAKEY) : 61072C0153/02B003 → « C 153/2B3 » */
 const cadNum=k=>{const x=/^\d{5}([A-Z])(\d{4})\/(\d{2})(.)(\d{3})$/.exec(k);return x?x[1]+" "+ +x[2]+(+x[3]?"/"+ +x[3]:"")+(x[4]=="_"?"":x[4])+(+x[5]||""):""};
-/* place du numéro, à l'écran {x,y,w} : dans la partie visible de la parcelle, la ligne horizontale la plus proche du milieu où le texte (largeur t) tient, sinon la plus large */
-const cadPos=(G,P,t,s)=>{let b=null;G.forEach(pl=>{const R=pl.map(r=>r.map(P)),Y=R[0].map(p=>p.y),y0=Math.max(0,Math.min(...Y)),h=Math.min(s.y,Math.max(...Y))-y0;if(h<=0)return;
+/* place du numéro, à l'écran {x,y,w} : dans la partie visible de la parcelle, au milieu des lignes horizontales où le texte (largeur t) tient, sinon sur la plus large */
+const cadPos=(G,P,t,s)=>{let b=null;const F=[];G.forEach(pl=>{const R=pl.map(r=>r.map(P)),Y=R[0].map(p=>p.y),y0=Math.max(0,Math.min(...Y)),h=Math.min(s.y,Math.max(...Y))-y0;if(h<=0)return;
  for(let i=1;i<12;i++){const y=y0+h*i/12,X=[];R.forEach(r=>r.forEach((p,j)=>{const q=r[j?j-1:r.length-1];if((p.y>y)!=(q.y>y))X.push(p.x+(y-p.y)*(q.x-p.x)/(q.y-p.y))}));X.sort((a,c)=>a-c);
-  for(let j=0;j+1<X.length;j+=2){const l=Math.max(0,X[j]),w=Math.min(s.x,X[j+1])-l,v=w>=t?1e5-Math.abs(i-6)*1e4+w:w;if(w>0&&(!b||v>b.v))b={x:l+w/2,y,w,v}}}});return b};
+  for(let j=0;j+1<X.length;j+=2){const l=Math.max(0,X[j]),w=Math.min(s.x,X[j+1])-l,q={x:l+w/2,y,w};if(w>=t)F.push(q);if(w>0&&(!b||w>b.w))b=q}}});return F.sort((a,c)=>a.y-c.y)[F.length>>1]||b};
 /* numéros des parcelles visibles ; une parcelle trop étroite reçoit le sien à partir du zoom 18, sans chevauchement */
 function cadLab(m,c,L){const s=m.getSize(),d=window.devicePixelRatio||1,x=c.getContext("2d"),B=[],T=[];c.width=s.x*d;c.height=s.y*d;c.style.width=s.x+"px";c.style.height=s.y+"px";window.L.DomUtil.setPosition(c,m.containerPointToLayerPoint([0,0]));
  x.setTransform(d,0,0,d,0,0);x.font="600 13px system-ui";x.textAlign="center";x.textBaseline="middle";x.lineJoin="round";x.lineWidth=3.5;x.strokeStyle="#fff";x.fillStyle="#1f3326";
@@ -807,10 +807,10 @@ function rBatE(){const b=gB()[batId];if(!b){go("bat");return}batFix(b);batCur=nu
  <div class="seg bseg" id="bt-t">${[["p","Parcelles"],["l","Ligne"],["o","Postes"]].map(([k,l])=>`<button data-bt="${k}" class="${batT==k?"on":""}">${l}</button>`).join("")}</div>`:""}
  <div class="bwr"><div id="bmap"></div><div class="bmsg" id="bt-msg" hidden></div></div>
  ${ed?`<div class="row" id="bt-bar" style="gap:6px;margin-top:8px"></div>`:""}
- <p class="sans" id="bt-sum" style="margin:8px 2px;font-weight:600"></p>
+ <p class="sans" id="bt-sum" style="margin:8px 2px;font-weight:600"></p><div class="card sans" id="bt-pl" style="padding:2px 14px;max-height:250px;overflow:auto" hidden></div>
  ${ed?`<button class="p" id="bt-ok" style="width:100%">Enregistrer la battue</button><button class="s" id="bt-x" style="width:100%;color:var(--acc2);margin-top:8px">Supprimer la battue</button>`:`<button class="p" id="bt-ed" style="width:100%">Modifier la battue</button>`}<div style="height:60px"></div>`;
  $("#bk2").onclick=backTo;
- const W=window.L,msg=t=>{const x=$("#bt-msg");x.hidden=!t;x.textContent=t||""},sum=()=>{$("#bt-sum").textContent=batSum(b)};sum();
+ const W=window.L,msg=t=>{const x=$("#bt-msg");x.hidden=!t;x.textContent=t||""},sum=()=>{$("#bt-sum").textContent=batSum(b);const L=Object.entries(b.pc).map(([k,p])=>[cadNum(k)||k,p.c||""]).sort((x,y)=>x[1].localeCompare(y[1],"fr")||x[0].localeCompare(y[0],"fr",{numeric:true})),x=$("#bt-pl");x.hidden=!L.length;x.innerHTML=L.map(([n,c])=>`<div class="gar"><span>${esc(n)}</span><small class="mut">${esc(c)}</small></div>`).join("")};sum();
  if(!ed){$("#bt-ed").onclick=()=>{batEd=true;batT="p";render()}}
  else{$("#bt-n").onchange=e=>{b.n=e.target.value.trim();save()};
   $("#bt-ok").onclick=()=>{b.n=$("#bt-n").value.trim();save();toast("Battue enregistrée.");batEd=false;render()};

@@ -771,6 +771,17 @@ const batShapes=b=>[...Object.values(b.pc||{}).map(p=>p.g),...(b.zn||[]).filter(
 async function cadGet(bb){const p=new URLSearchParams({where:"1=1",geometry:[bb.getWest(),bb.getSouth(),bb.getEast(),bb.getNorth()].map(x=>x.toFixed(6)).join(","),geometryType:"esriGeometryEnvelope",inSR:"4326",spatialRel:"esriSpatialRelIntersects",outFields:"CAPAKEY,NOM_COMMUNE",returnGeometry:"true",outSR:"4326",f:"geojson"});
  const r=await fetch(CAD_URL+"?"+p);if(!r.ok)throw new Error("http "+r.status);const j=await r.json();if(j.error)throw new Error("arcgis");
  (j.features||[]).forEach(f=>{const pr=f.properties||{},k=pr.CAPAKEY||pr.capakey;if(!k||CAD[k])return;const g=cadG(f.geometry);if(g.length)CAD[k]={c:pr.NOM_COMMUNE||"",g,a:Math.round(cadA(g))}});return(j.features||[]).length}
+/* numéro de parcelle lu dans la clé cadastrale (CAPAKEY) : 61072C0153/02B003 → « C 153/2B3 » */
+const cadNum=k=>{const x=/^\d{5}([A-Z])(\d{4})\/(\d{2})(.)(\d{3})$/.exec(k);return x?x[1]+" "+ +x[2]+(+x[3]?"/"+ +x[3]:"")+(x[4]=="_"?"":x[4])+(+x[5]||""):""};
+/* place du numéro, à l'écran {x,y,w} : dans la partie visible de la parcelle, la ligne horizontale la plus proche du milieu où le texte (largeur t) tient, sinon la plus large */
+const cadPos=(G,P,t,s)=>{let b=null;G.forEach(pl=>{const R=pl.map(r=>r.map(P)),Y=R[0].map(p=>p.y),y0=Math.max(0,Math.min(...Y)),h=Math.min(s.y,Math.max(...Y))-y0;if(h<=0)return;
+ for(let i=1;i<12;i++){const y=y0+h*i/12,X=[];R.forEach(r=>r.forEach((p,j)=>{const q=r[j?j-1:r.length-1];if((p.y>y)!=(q.y>y))X.push(p.x+(y-p.y)*(q.x-p.x)/(q.y-p.y))}));X.sort((a,c)=>a-c);
+  for(let j=0;j+1<X.length;j+=2){const l=Math.max(0,X[j]),w=Math.min(s.x,X[j+1])-l,v=w>=t?1e5-Math.abs(i-6)*1e4+w:w;if(w>0&&(!b||v>b.v))b={x:l+w/2,y,w,v}}}});return b};
+/* numéros des parcelles visibles ; une parcelle trop étroite reçoit le sien à partir du zoom 18, sans chevauchement */
+function cadLab(m,c,L){const s=m.getSize(),d=window.devicePixelRatio||1,x=c.getContext("2d"),B=[],T=[];c.width=s.x*d;c.height=s.y*d;c.style.width=s.x+"px";c.style.height=s.y+"px";window.L.DomUtil.setPosition(c,m.containerPointToLayerPoint([0,0]));
+ x.setTransform(d,0,0,d,0,0);x.font="600 13px system-ui";x.textAlign="center";x.textBaseline="middle";x.lineJoin="round";x.lineWidth=3.5;x.strokeStyle="#fff";x.fillStyle="#1f3326";
+ L.forEach(([k,p])=>{const t=cadNum(k),w=x.measureText(t).width+4,q=t&&cadPos(p.g,z=>m.latLngToContainerPoint(z),w,s);if(q&&(q.w>=w||m.getZoom()>=18))T.push({t,w,q})});
+ T.sort((a,b)=>b.q.w-a.q.w).forEach(({t,w,q})=>{if(B.some(o=>Math.abs(o.x-q.x)<(o.w+w)/2&&Math.abs(o.y-q.y)<15))return;B.push({x:q.x,y:q.y,w});x.strokeText(t,q.x,q.y);x.fillText(t,q.x,q.y)})}
 /* contour d'une battue enregistrée : une seule bordure extérieure, sans les limites entre parcelles */
 /* o.fill : opacité du remplissage, appliquée une seule fois à l'ensemble (les formes qui se chevauchent ne foncent pas) ; o.line=false : remplissage seul */
 function batOutline(W,b,o){o=Object.assign({fill:.38,line:true},o);const Lr=W.Layer.extend({onAdd(m){this._m=m;this._c=W.DomUtil.create("canvas","",m.getPane("overlayPane"));this._c.style.pointerEvents="none";m.on("moveend zoomend resize",this._r,this);this._r()},
@@ -815,10 +826,11 @@ function rBatE(){const b=gB()[batId];if(!b){go("bat");return}batFix(b);batCur=nu
   if(all.length)m.fitBounds(all,{maxZoom:17,padding:[20,20]});else m.setView([50.3,5.2],9);setTimeout(()=>m.invalidateSize(),200);return}
  const gAll=W.layerGroup().addTo(m),gSel=W.layerGroup().addTo(m),gLn=W.layerGroup().addTo(m),gCur=W.layerGroup().addTo(m),gPo=W.layerGroup().addTo(m);
  const gFill=batOutline(W,b,{line:false,fill:.45}).addTo(m),ST={color:"#1f3326",weight:1,opacity:.55,fillColor:"#ffffff",fillOpacity:.06},SS={color:"#a4452c",weight:2,opacity:1,fillColor:"#e8a032",fillOpacity:0},SZ={color:"#a4452c",weight:2,dashArray:"5 5",fillColor:"#e8a032",fillOpacity:.08},SH={color:"#1f6fd1",weight:5,opacity:1,fillColor:"#1f6fd1",fillOpacity:.25};
+ const cN=W.DomUtil.create("canvas","leaflet-layer leaflet-zoom-hide",m.getPane("overlayPane"));cN.style.cssText="pointer-events:none;z-index:101";
  const tog=k=>{if(batT!="p")return false;if(b.pc[k])delete b.pc[k];else{const p=CAD[k];if(!p)return true;b.pc[k]={c:p.c,g:p.g,a:p.a}}save();drawP();sum();return true};
  const poly=(k,g,st)=>{const y=W.polygon(g,st);y.on("click",e=>{if(tog(k))W.DomEvent.stop(e)});return y};
- function drawP(){gAll.clearLayers();gSel.clearLayers();if(m.getZoom()>=CAD_Z){const bb=m.getBounds().pad(.2);Object.entries(CAD).forEach(([k,p])=>{if(b.pc[k])return;if(bb.intersects(W.latLngBounds(p.g.flat(2))))gAll.addLayer(poly(k,p.g,ST))})}
-  Object.entries(b.pc).forEach(([k,p])=>gSel.addLayer(poly(k,p.g,SS)));
+ function drawP(){gAll.clearLayers();gSel.clearLayers();const N=Object.entries(b.pc);if(m.getZoom()>=CAD_Z){const bb=m.getBounds().pad(.2);Object.entries(CAD).forEach(([k,p])=>{if(b.pc[k])return;if(bb.intersects(W.latLngBounds(p.g.flat(2)))){gAll.addLayer(poly(k,p.g,ST));N.push([k,p])}})}
+  Object.entries(b.pc).forEach(([k,p])=>gSel.addLayer(poly(k,p.g,SS)));cadLab(m,cN,N);
   if(gFill._m)gFill._r();b.zn.forEach(z=>{const y=W.polygon(z.g,batSel&&batSel.id==z.id?SH:z.on?SS:SZ);y.on("click",e=>{if(batT=="p"){W.DomEvent.stop(e);z.on=!z.on;save();drawP();sum()}else if(batT=="l"&&!batCur){W.DomEvent.stop(e);batSel={t:"z",id:z.id};drawP();drawL();bar()}});gSel.addLayer(y)})}
  function drawL(){gLn.clearLayers();gCur.clearLayers();b.ln.forEach(l=>{const y=W.polyline(l.p,batSel&&batSel.id==l.id?{color:"#1f6fd1",weight:7}:{color:"#a4452c",weight:4});y.on("click",e=>{if(batT!="l"||batCur)return;W.DomEvent.stop(e);batSel={t:"l",id:l.id};drawP();drawL();bar()});gLn.addLayer(y)});
   if(batCur){gCur.addLayer(W.polyline(batCur,{color:"#a4452c",weight:4,dashArray:"6 6"}));batCur.forEach((p,i)=>gCur.addLayer(W.marker(p,{icon:W.divIcon({className:"",html:`<div class="bvx${i?"":" b0"}"></div>`,iconSize:[18,18]}),interactive:false})))}}
